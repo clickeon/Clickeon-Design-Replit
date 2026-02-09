@@ -14,21 +14,42 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // Simulate API call for mockup mode
-    setTimeout(() => {
-      setIsSubmitting(false);
+    const formData = new FormData(e.target as HTMLFormElement);
+    const data = {
+      name: formData.get("name"),
+      email: formData.get("email"),
+      company: formData.get("company"),
+      service: (e.target as HTMLFormElement).querySelector('select')?.value,
+      message: formData.get("message"),
+    };
+
+    try {
+      const response = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      if (!response.ok) throw new Error("Failed to send");
+
       toast({
         title: "Inquiry Sent Successfully",
         description: "Your message has been sent to sales@clickeon.com. A specialist will contact you shortly.",
       });
-      // Reset form
-      const form = e.target as HTMLFormElement;
-      form.reset();
-    }, 1500);
+      (e.target as HTMLFormElement).reset();
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Could not send inquiry. Please try again later.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
