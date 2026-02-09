@@ -20,11 +20,11 @@ export default function Contact() {
     
     const formData = new FormData(e.target as HTMLFormElement);
     const data = {
-      name: formData.get("name"),
-      email: formData.get("email"),
-      company: formData.get("company"),
-      service: (e.target as HTMLFormElement).querySelector('select')?.value,
-      message: formData.get("message"),
+      name: (formData.get("name") as string || "").trim(),
+      email: (formData.get("email") as string || "").trim(),
+      company: (formData.get("company") as string || "").trim(),
+      service: (e.target as HTMLFormElement).querySelector<HTMLSelectElement>('#service')?.value || "Fintech SEO",
+      message: (formData.get("message") as string || "").trim(),
     };
 
     try {
@@ -146,7 +146,7 @@ export default function Contact() {
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="service" className="text-xs uppercase tracking-widest font-bold">Interested In</Label>
-                      <select id="service" className="w-full bg-white/5 border-white/10 border p-3 text-sm focus:border-primary/50 outline-none transition-colors" data-testid="select-service">
+                      <select id="service" name="service" className="w-full bg-white/5 border-white/10 border p-3 text-sm focus:border-primary/50 outline-none transition-colors" data-testid="select-service">
                         <option className="bg-background">Fintech SEO</option>
                         <option className="bg-background">Performance Marketing</option>
                         <option className="bg-background">Branding & Identity</option>

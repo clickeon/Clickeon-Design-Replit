@@ -7,9 +7,21 @@ import { getUncachableResendClient } from "./email";
 export async function registerRoutes(httpServer: Server, app: Express): Promise<Server> {
   app.post("/api/inquiries", async (req, res) => {
     try {
-      const result = insertInquirySchema.safeParse(req.body);
+      const rawData = req.body || {};
+      const data = {
+        name: String(rawData.name || "").trim(),
+        email: String(rawData.email || "").trim(),
+        company: String(rawData.company || "").trim(),
+        service: String(rawData.service || "Fintech SEO").trim(),
+        message: String(rawData.message || "").trim(),
+      };
+
+      const result = insertInquirySchema.safeParse(data);
       if (!result.success) {
-        return res.status(400).json({ error: "Invalid form data" });
+        return res.status(400).json({ 
+          error: "Invalid form data", 
+          details: result.error.format() 
+        });
       }
       
       const inquiry = await storage.createInquiry(result.data);
@@ -19,7 +31,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
         await client.emails.send({
           from: fromEmail || "onboarding@resend.dev",
           to: "sales@clickeon.com",
-          subject: `New Inquiry from ${inquiry.name} (${inquiry.company})`,
+          subject: `New Inquiry: ${inquiry.name}`,
           html: `
             <h3>New Inquiry Details</h3>
             <p><strong>Name:</strong> ${inquiry.name}</p>
@@ -30,7 +42,6 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
             <p>${inquiry.message}</p>
           `,
         });
-        console.log(`Email sent successfully for inquiry ${inquiry.id}`);
       } catch (emailError) {
         console.error("Email sending failed:", emailError);
       }
