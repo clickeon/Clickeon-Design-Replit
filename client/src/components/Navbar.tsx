@@ -18,12 +18,16 @@ export function Navbar() {
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-8">
-          <a href="#services" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Services</a>
-          <a href="#about" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">About</a>
-          <a href="#case-studies" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Case Studies</a>
-          <Button variant="outline" className="border-primary/20 hover:border-primary/50 text-primary hover:text-primary hover:bg-primary/10 rounded-none">
-            Book Consultation
-          </Button>
+          <a href="/#services" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Services</a>
+          <a href="/#about" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">About</a>
+          <Link href="/contact">
+            <a className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Contact</a>
+          </Link>
+          <Link href="/contact">
+            <Button variant="outline" className="border-primary/20 hover:border-primary/50 text-primary hover:text-primary hover:bg-primary/10 rounded-none">
+              Book Consultation
+            </Button>
+          </Link>
         </div>
 
         {/* Mobile Menu Toggle */}
@@ -42,12 +46,16 @@ export function Navbar() {
             className="md:hidden bg-background border-b border-white/10 overflow-hidden"
           >
             <div className="flex flex-col p-6 gap-4">
-              <a href="#services" className="text-lg font-medium" onClick={() => setIsOpen(false)}>Services</a>
-              <a href="#about" className="text-lg font-medium" onClick={() => setIsOpen(false)}>About</a>
-              <a href="#case-studies" className="text-lg font-medium" onClick={() => setIsOpen(false)}>Case Studies</a>
-              <Button className="w-full bg-primary text-primary-foreground rounded-none hover:bg-primary/90">
-                Book Consultation
-              </Button>
+              <a href="/#services" className="text-lg font-medium" onClick={() => setIsOpen(false)}>Services</a>
+              <a href="/#about" className="text-lg font-medium" onClick={() => setIsOpen(false)}>About</a>
+              <Link href="/contact">
+                <a className="text-lg font-medium" onClick={() => setIsOpen(false)}>Contact</a>
+              </Link>
+              <Link href="/contact">
+                <Button className="w-full bg-primary text-primary-foreground rounded-none hover:bg-primary/90">
+                  Book Consultation
+                </Button>
+              </Link>
             </div>
           </motion.div>
         )}
