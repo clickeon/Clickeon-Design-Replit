@@ -11,17 +11,16 @@ export function Navbar() {
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-background/80 backdrop-blur-md">
       <div className="container mx-auto px-6 h-20 flex items-center justify-between">
         <Link href="/">
-          <a className="text-2xl font-bold font-display tracking-tighter">
+          <div className="text-2xl font-bold font-display tracking-tighter cursor-pointer">
             CLICKEON<span className="text-primary">.</span>
-          </a>
+          </div>
         </Link>
 
-        {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-8">
           <a href="/#services" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Services</a>
           <a href="/#about" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">About</a>
           <Link href="/contact">
-            <a className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Contact</a>
+            <span className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-pointer">Contact</span>
           </Link>
           <Link href="/contact">
             <Button variant="outline" className="border-primary/20 hover:border-primary/50 text-primary hover:text-primary hover:bg-primary/10 rounded-none">
@@ -49,10 +48,10 @@ export function Navbar() {
               <a href="/#services" className="text-lg font-medium" onClick={() => setIsOpen(false)}>Services</a>
               <a href="/#about" className="text-lg font-medium" onClick={() => setIsOpen(false)}>About</a>
               <Link href="/contact">
-                <a className="text-lg font-medium" onClick={() => setIsOpen(false)}>Contact</a>
+                <span className="text-lg font-medium cursor-pointer" onClick={() => setIsOpen(false)}>Contact</span>
               </Link>
               <Link href="/contact">
-                <Button className="w-full bg-primary text-primary-foreground rounded-none hover:bg-primary/90">
+                <Button className="w-full bg-primary text-primary-foreground rounded-none hover:bg-primary/90" onClick={() => setIsOpen(false)}>
                   Book Consultation
                 </Button>
               </Link>

@@ -4,9 +4,9 @@ export function Footer() {
       <div className="container mx-auto px-6">
         <div className="grid md:grid-cols-4 gap-12 mb-16">
           <div className="col-span-2">
-            <a className="text-2xl font-bold font-display tracking-tighter block mb-6">
+            <div className="text-2xl font-bold font-display tracking-tighter block mb-6">
               CLICKEON<span className="text-primary">.</span>
-            </a>
+            </div>
             <p className="text-muted-foreground max-w-md mb-8">
               We are a specialized marketing agency focused on Forex & Crypto brands. 
               Since 2003, we've been helping financial companies navigate the complex landscape of digital marketing with compliance and precision.
