@@ -17,6 +17,9 @@ export function Navbar() {
         </Link>
 
         <div className="hidden md:flex items-center gap-8">
+          <Link href="/">
+            <span className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-pointer">Home</span>
+          </Link>
           <a href="/#services" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Services</a>
           <a href="/#about" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">About</a>
           <Link href="/join-team">
@@ -48,6 +51,9 @@ export function Navbar() {
             className="md:hidden bg-background border-b border-white/10 overflow-hidden"
           >
             <div className="flex flex-col p-6 gap-4">
+              <Link href="/">
+                <span className="text-lg font-medium cursor-pointer" onClick={() => setIsOpen(false)}>Home</span>
+              </Link>
               <a href="/#services" className="text-lg font-medium" onClick={() => setIsOpen(false)}>Services</a>
               <a href="/#about" className="text-lg font-medium" onClick={() => setIsOpen(false)}>About</a>
               <Link href="/join-team">
