@@ -41,6 +41,25 @@ export function Hero() {
               animate={{ opacity: 0.5 }}
               transition={{ duration: 2, delay: 2 }}
             />
+
+            {/* Floating Positive Metrics */}
+            <motion.g
+              initial={{ opacity: 0, scale: 0.5 }}
+              animate={{ opacity: [0, 1, 1, 0], scale: [0.5, 1.2, 1, 1], y: [0, -20] }}
+              transition={{ duration: 2, delay: 2.5, repeat: Infinity, repeatDelay: 3 }}
+            >
+              <rect x="440" y="280" width="80" height="30" rx="4" fill="var(--color-primary)" fillOpacity="0.2" stroke="var(--color-primary)" strokeWidth="1" />
+              <text x="480" y="300" textAnchor="middle" fill="var(--color-primary)" fontSize="14" fontWeight="bold" fontFamily="var(--font-display)">+24.8%</text>
+            </motion.g>
+
+            <motion.g
+              initial={{ opacity: 0, scale: 0.5 }}
+              animate={{ opacity: [0, 1, 1, 0], scale: [0.5, 1.2, 1, 1], y: [0, -20] }}
+              transition={{ duration: 2, delay: 4.5, repeat: Infinity, repeatDelay: 3 }}
+            >
+              <rect x="840" y="80" width="80" height="30" rx="4" fill="var(--color-primary)" fillOpacity="0.2" stroke="var(--color-primary)" strokeWidth="1" />
+              <text x="880" y="100" textAnchor="middle" fill="var(--color-primary)" fontSize="14" fontWeight="bold" fontFamily="var(--font-display)">+112.4%</text>
+            </motion.g>
           </svg>
         </div>
       </div>
