@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, BarChart3, Globe, ShieldCheck } from "lucide-react";
+import { ArrowRight, BarChart3, Globe, Target } from "lucide-react";
 import heroBg from "@/assets/hero-bg.png";
 import { Link } from "wouter";
 
