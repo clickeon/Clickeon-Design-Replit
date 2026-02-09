@@ -17,8 +17,8 @@ export default function Home() {
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
             {[
-              { label: "500+", value: "Analyzed", sub: "Trading Sites" },
-              { label: "100+", value: "Clients", sub: "Forex & Crypto" },
+              { label: "100+", value: "Analyzed", sub: "Trading Sites" },
+              { label: "50+", value: "Clients", sub: "Forex & Crypto" },
               { label: "30+", value: "Countries", sub: "Served Global" },
               { label: "10+", value: "AI Tools", sub: "Deployed" },
               { label: "$20M", value: "Budget", sub: "Media Managed" },
