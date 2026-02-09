@@ -25,8 +25,8 @@ export default function About() {
     },
     {
       icon: ShieldCheck,
-      title: "Compliance-First",
-      description: "We navigate the complex regulatory landscape of financial marketing with expertise that ensures effective yet compliant campaigns."
+      title: "Market Agility",
+      description: "We move at the speed of the markets. Our strategies are built for rapid adaptation and capturing fleeting opportunities."
     }
   ];
 

@@ -11,7 +11,7 @@ export function Footer() {
             </div>
             <p className="text-muted-foreground max-w-md mb-8">
               We are a specialized marketing agency focused on Forex & Crypto brands. 
-              Since 2022, we've been helping financial companies navigate the complex landscape of digital marketing with compliance and precision.
+              Since 2022, we've been helping financial companies scale aggressively with data-driven precision.
             </p>
           </div>
           
@@ -21,7 +21,7 @@ export function Footer() {
               <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">SEO Solutions</span></Link></li>
               <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">Performance Marketing</span></Link></li>
               <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">Martech Integration</span></Link></li>
-              <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">Branding & Design</span></Link></li>
+              <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">Market Expansion</span></Link></li>
             </ul>
           </div>
 

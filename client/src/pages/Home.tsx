@@ -43,14 +43,12 @@ export default function Home() {
       <section id="about" className="py-24 bg-secondary/20">
         <div className="container mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">Compliance Meets Creativity.</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">Velocity Meets Strategy.</h2>
             <p className="text-muted-foreground mb-6 leading-relaxed">
-              In the financial sector, marketing isn't just about visibility—it's about trust and regulation. 
-              We understand the nuances of advertising financial products in strict regulatory environments (FCA, CySEC, ASIC).
+              In the financial sector, marketing is about speed and precision. We help you scale fast and capture market share while others are still planning.
             </p>
             <p className="text-muted-foreground mb-8 leading-relaxed">
-              Our data-centric approach ensures every campaign is tracked, optimized, and compliant, 
-              delivering measurable ROI without risking your license.
+              Our data-centric approach ensures every campaign is tracked, optimized, and pushed to the limit, delivering measurable ROI and explosive growth.
             </p>
             
             <div className="grid grid-cols-2 gap-6">
@@ -59,8 +57,8 @@ export default function Home() {
                 <p className="text-sm text-muted-foreground">Decisions based on hard metrics, not guesses.</p>
               </div>
               <div className="border-l-2 border-primary pl-4">
-                <h4 className="font-bold text-lg mb-1">Regulated</h4>
-                <p className="text-sm text-muted-foreground">Compliant campaigns for global markets.</p>
+                <h4 className="font-bold text-lg mb-1">Scale-First</h4>
+                <p className="text-sm text-muted-foreground">Aggressive growth tactics for competitive markets.</p>
               </div>
             </div>
           </div>

@@ -19,8 +19,8 @@ const services = [
   },
   {
     icon: Globe,
-    title: "Global Branding",
-    description: "Build trust in a trust-less world. We craft compliant brand identities that resonate with retail and institutional investors."
+    title: "Market Expansion",
+    description: "Break into new territories. We execute high-velocity entry strategies that capture market share from established competitors."
   }
 ];
 

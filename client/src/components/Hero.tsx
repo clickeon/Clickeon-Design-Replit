@@ -33,7 +33,7 @@ export function Hero() {
           </h1>
           
           <p className="text-xl text-muted-foreground mb-8 max-w-lg leading-relaxed">
-            We scale Forex, Crypto, and Fintech brands with compliant, ROI-focused marketing strategies. Experts since 2022.
+            We scale Forex, Crypto, and Fintech brands with aggressive, ROI-focused marketing strategies. Experts since 2022.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4">
@@ -87,13 +87,13 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Card 2: Compliance */}
+          {/* Card 2: Strategy */}
           <div className="absolute bottom-20 left-10 w-64 glass-panel p-6 z-20">
              <div className="flex items-center gap-3 mb-2">
-                <div className="p-2 bg-emerald-500/20 rounded text-emerald-500"><ShieldCheck size={18} /></div>
-                <span className="font-medium text-sm">Regulatory Compliant</span>
+                <div className="p-2 bg-primary/20 rounded text-primary"><Target size={18} /></div>
+                <span className="font-medium text-sm">Aggressive Scaling</span>
               </div>
-              <p className="text-xs text-muted-foreground">Adhering to global financial marketing regulations.</p>
+              <p className="text-xs text-muted-foreground">Maximizing market share with high-velocity campaigns.</p>
           </div>
 
            {/* Card 3: Global */}
