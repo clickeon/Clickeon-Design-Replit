@@ -43,9 +43,11 @@ export function Hero() {
                 <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
             </Link>
-            <Button size="lg" variant="outline" className="border-white/20 hover:bg-white/5 rounded-none h-12 px-8 text-base">
-              View Case Studies
-            </Button>
+            <Link href="/case-studies">
+              <Button size="lg" variant="outline" className="border-white/20 hover:bg-white/5 rounded-none h-12 px-8 text-base">
+                View Case Studies
+              </Button>
+            </Link>
           </div>
 
           <div className="mt-12 grid grid-cols-3 gap-8 border-t border-white/10 pt-8">

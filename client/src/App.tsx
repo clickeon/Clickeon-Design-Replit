@@ -10,6 +10,7 @@ import JoinTeam from "@/pages/JoinTeam";
 import About from "@/pages/About";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import TermsOfService from "@/pages/TermsOfService";
+import CaseStudies from "@/pages/CaseStudies";
 import { useEffect } from "react";
 import { useLocation } from "wouter";
 
@@ -30,6 +31,7 @@ function Router() {
       <Route path="/join-team" component={JoinTeam} />
       <Route path="/privacy" component={PrivacyPolicy} />
       <Route path="/terms" component={TermsOfService} />
+      <Route path="/case-studies" component={CaseStudies} />
       <Route component={NotFound} />
     </Switch>
   );

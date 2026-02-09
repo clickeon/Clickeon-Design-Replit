@@ -24,6 +24,9 @@ export function Navbar() {
           <Link href="/about">
             <span className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-pointer">About</span>
           </Link>
+          <Link href="/case-studies">
+            <span className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-pointer">Case Studies</span>
+          </Link>
           <Link href="/join-team">
             <span className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-pointer">Careers</span>
           </Link>
@@ -59,6 +62,9 @@ export function Navbar() {
               <a href="/#services" className="text-lg font-medium" onClick={() => setIsOpen(false)}>Services</a>
               <Link href="/about">
                 <span className="text-lg font-medium cursor-pointer" onClick={() => setIsOpen(false)}>About</span>
+              </Link>
+              <Link href="/case-studies">
+                <span className="text-lg font-medium cursor-pointer" onClick={() => setIsOpen(false)}>Case Studies</span>
               </Link>
               <Link href="/join-team">
                 <span className="text-lg font-medium cursor-pointer" onClick={() => setIsOpen(false)}>Careers</span>
