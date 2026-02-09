@@ -1,0 +1,48 @@
+export function Footer() {
+  return (
+    <footer className="bg-background border-t border-white/10 pt-20 pb-10">
+      <div className="container mx-auto px-6">
+        <div className="grid md:grid-cols-4 gap-12 mb-16">
+          <div className="col-span-2">
+            <a className="text-2xl font-bold font-display tracking-tighter block mb-6">
+              CLICKEON<span className="text-primary">.</span>
+            </a>
+            <p className="text-muted-foreground max-w-md mb-8">
+              We are a specialized marketing agency focused on Forex & Crypto brands. 
+              Since 2003, we've been helping financial companies navigate the complex landscape of digital marketing with compliance and precision.
+            </p>
+          </div>
+          
+          <div>
+            <h4 className="font-bold mb-6">Services</h4>
+            <ul className="space-y-4 text-sm text-muted-foreground">
+              <li><a href="#" className="hover:text-primary transition-colors">SEO Solutions</a></li>
+              <li><a href="#" className="hover:text-primary transition-colors">Performance Marketing</a></li>
+              <li><a href="#" className="hover:text-primary transition-colors">Martech Integration</a></li>
+              <li><a href="#" className="hover:text-primary transition-colors">Branding & Design</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-bold mb-6">Contact</h4>
+            <ul className="space-y-4 text-sm text-muted-foreground">
+              <li>Cape Town, South Africa</li>
+              <li>London, United Kingdom</li>
+              <li>
+                <a href="mailto:hello@clickeon.com" className="hover:text-primary transition-colors">hello@clickeon.com</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-muted-foreground">
+          <p>&copy; {new Date().getFullYear()} Clickeon. All rights reserved.</p>
+          <div className="flex gap-6 mt-4 md:mt-0">
+            <a href="#" className="hover:text-white">Privacy Policy</a>
+            <a href="#" className="hover:text-white">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

@@ -1,0 +1,107 @@
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { ArrowRight, BarChart3, Globe, ShieldCheck } from "lucide-react";
+import heroBg from "@/assets/hero-bg.png";
+
+export function Hero() {
+  return (
+    <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
+      {/* Background Image with Overlay */}
+      <div className="absolute inset-0 z-0">
+        <img 
+          src={heroBg} 
+          alt="Abstract Fintech Background" 
+          className="w-full h-full object-cover opacity-40"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/90 to-background"></div>
+      </div>
+
+      <div className="container mx-auto px-6 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+        >
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-primary text-xs font-medium mb-6 uppercase tracking-wider">
+            <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+            Fintech Marketing Specialists
+          </div>
+          
+          <h1 className="text-5xl lg:text-7xl font-bold leading-[1.1] mb-6">
+            Data-Driven Growth for <span className="text-gradient-primary">Fintech</span>
+          </h1>
+          
+          <p className="text-xl text-muted-foreground mb-8 max-w-lg leading-relaxed">
+            We scale Forex, Crypto, and Fintech brands with compliant, ROI-focused marketing strategies. Experts since 2003.
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-4">
+            <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-none h-12 px-8 text-base">
+              Get Your Strategy
+              <ArrowRight className="ml-2 w-4 h-4" />
+            </Button>
+            <Button size="lg" variant="outline" className="border-white/20 hover:bg-white/5 rounded-none h-12 px-8 text-base">
+              View Case Studies
+            </Button>
+          </div>
+
+          <div className="mt-12 grid grid-cols-3 gap-8 border-t border-white/10 pt-8">
+            <div>
+              <h3 className="text-3xl font-bold font-display">20+</h3>
+              <p className="text-xs text-muted-foreground uppercase tracking-widest mt-1">Years Exp</p>
+            </div>
+            <div>
+              <h3 className="text-3xl font-bold font-display">$50M+</h3>
+              <p className="text-xs text-muted-foreground uppercase tracking-widest mt-1">Ad Spend Managed</p>
+            </div>
+            <div>
+              <h3 className="text-3xl font-bold font-display">Global</h3>
+              <p className="text-xs text-muted-foreground uppercase tracking-widest mt-1">Reach</p>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Abstract Floating UI Elements (Decorative) */}
+        <motion.div 
+          className="hidden lg:block relative h-[600px]"
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+        >
+          {/* Card 1: Analytics */}
+          <div className="absolute top-10 right-10 w-72 glass-panel p-6">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-primary/20 rounded text-primary"><BarChart3 size={18} /></div>
+                <span className="font-medium text-sm">ROI Tracking</span>
+              </div>
+              <span className="text-primary font-bold">+124%</span>
+            </div>
+            <div className="h-24 flex items-end gap-1">
+              {[40, 60, 45, 70, 65, 85, 80].map((h, i) => (
+                <div key={i} className="flex-1 bg-gradient-to-t from-primary/20 to-primary/60" style={{ height: `${h}%` }}></div>
+              ))}
+            </div>
+          </div>
+
+          {/* Card 2: Compliance */}
+          <div className="absolute bottom-20 left-10 w-64 glass-panel p-6 z-20">
+             <div className="flex items-center gap-3 mb-2">
+                <div className="p-2 bg-emerald-500/20 rounded text-emerald-500"><ShieldCheck size={18} /></div>
+                <span className="font-medium text-sm">Regulatory Compliant</span>
+              </div>
+              <p className="text-xs text-muted-foreground">Adhering to global financial marketing regulations.</p>
+          </div>
+
+           {/* Card 3: Global */}
+           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 glass-panel p-6 -z-10 blur-sm opacity-50">
+             <div className="flex items-center gap-3 mb-2">
+                <div className="p-2 bg-purple-500/20 rounded text-purple-500"><Globe size={18} /></div>
+                <span className="font-medium text-sm">Global Reach</span>
+              </div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
