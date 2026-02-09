@@ -2,6 +2,8 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { motion } from "framer-motion";
 import { Target, BarChart3, ShieldCheck } from "lucide-react";
+import teamHappy from "@/assets/images/team-happy.jpg";
+import officeHappy from "@/assets/images/office-happy.jpg";
 
 export default function About() {
   const timeline = [
@@ -37,40 +39,80 @@ export default function About() {
       <main className="pt-32 pb-24">
         {/* Hero Section */}
         <section className="container mx-auto px-6 mb-24">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="max-w-3xl"
-          >
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 font-display">Our <span className="text-gradient-primary">Story</span></h1>
-            <p className="text-xl text-muted-foreground leading-relaxed">
-              From our founding in 2022 to becoming the specialized FinTech marketing experts we are today, discover the journey of Clickeon.
-            </p>
-          </motion.div>
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="max-w-3xl"
+            >
+              <h1 className="text-4xl md:text-6xl font-bold mb-6 font-display">Our <span className="text-gradient-primary">Story</span></h1>
+              <p className="text-xl text-muted-foreground leading-relaxed">
+                From our founding in 2022 to becoming the specialized FinTech marketing experts we are today, discover the journey of Clickeon.
+              </p>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.2 }}
+              className="relative aspect-video rounded-none overflow-hidden border border-white/10"
+            >
+              <img 
+                src={teamHappy} 
+                alt="Happy Clickeon Team" 
+                className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+              />
+              <div className="absolute inset-0 bg-primary/10 mix-blend-overlay"></div>
+            </motion.div>
+          </div>
         </section>
 
         {/* Journey Section */}
         <section className="container mx-auto px-6 mb-32">
-          <div className="mb-16">
-            <h2 className="text-3xl font-bold mb-4 font-display">Our Journey</h2>
-            <p className="text-muted-foreground">From our beginnings to becoming the leading FinTech marketing experts</p>
-          </div>
+          <div className="grid md:grid-cols-2 gap-16">
+            <div>
+              <div className="mb-16">
+                <h2 className="text-3xl font-bold mb-4 font-display">Our Journey</h2>
+                <p className="text-muted-foreground">From our beginnings to becoming the leading FinTech marketing experts</p>
+              </div>
 
-          <div className="relative border-l border-white/10 ml-4 space-y-12">
-            {timeline.map((item, i) => (
-              <motion.div 
-                key={i}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
+              <div className="relative border-l border-white/10 ml-4 space-y-12">
+                {timeline.map((item, i) => (
+                  <motion.div 
+                    key={i}
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    className="relative pl-12"
+                  >
+                    <div className="absolute left-[-5px] top-2 w-2 h-2 rounded-full bg-primary ring-4 ring-primary/20"></div>
+                    <div className="text-primary font-bold text-sm mb-1">{item.date}</div>
+                    <h3 className="text-xl font-bold mb-2 font-display">{item.title}</h3>
+                    <p className="text-muted-foreground text-sm max-w-xl">{item.description}</p>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+            <div className="hidden md:flex flex-col justify-center gap-8">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="relative pl-12"
+                className="aspect-square rounded-none overflow-hidden border border-white/10 relative"
               >
-                <div className="absolute left-[-5px] top-2 w-2 h-2 rounded-full bg-primary ring-4 ring-primary/20"></div>
-                <div className="text-primary font-bold text-sm mb-1">{item.date}</div>
-                <h3 className="text-xl font-bold mb-2 font-display">{item.title}</h3>
-                <p className="text-muted-foreground text-sm max-w-xl">{item.description}</p>
+                <img 
+                  src={officeHappy} 
+                  alt="Modern Office" 
+                  className="w-full h-full object-cover brightness-75 grayscale hover:grayscale-0 transition-all duration-700"
+                />
+                <div className="absolute inset-0 border-4 border-primary/20 m-4"></div>
               </motion.div>
-            ))}
+              <div className="p-8 border border-primary/20 bg-primary/5">
+                <h4 className="text-2xl font-bold mb-4 font-display">Culture of Growth</h4>
+                <p className="text-muted-foreground text-sm leading-relaxed italic">
+                  "At Clickeon, we believe that high-performance marketing starts with a collaborative and energetic team culture."
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
