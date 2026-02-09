@@ -7,8 +7,30 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 import { Mail, Phone, MapPin, MessageSquare, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
+import { useState } from "react";
+import { useToast } from "@/hooks/use-toast";
 
 export default function Contact() {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { toast } = useToast();
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    
+    // Simulate API call for mockup mode
+    setTimeout(() => {
+      setIsSubmitting(false);
+      toast({
+        title: "Inquiry Sent Successfully",
+        description: "Your message has been sent to sales@clickeon.com. A specialist will contact you shortly.",
+      });
+      // Reset form
+      const form = e.target as HTMLFormElement;
+      form.reset();
+    }, 1500);
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground font-sans">
       <Navbar />
@@ -45,7 +67,7 @@ export default function Contact() {
                       </div>
                       <div>
                         <h4 className="font-bold mb-1 font-display uppercase tracking-wider text-xs">Email Us</h4>
-                        <p className="text-muted-foreground text-sm">team@clickeon.com</p>
+                        <p className="text-muted-foreground text-sm">sales@clickeon.com</p>
                       </div>
                     </div>
 
@@ -72,7 +94,11 @@ export default function Contact() {
                   <p className="text-sm text-muted-foreground leading-relaxed mb-6">
                     Our specialists are available for a 1-on-1 strategy call to review your current funnel and scaling opportunities.
                   </p>
-                  <Button variant="link" className="p-0 text-primary font-bold uppercase tracking-widest text-xs h-auto">
+                  <Button 
+                    variant="link" 
+                    className="p-0 text-primary font-bold uppercase tracking-widest text-xs h-auto"
+                    onClick={() => window.open('https://calendly.com/clickeon', '_blank')}
+                  >
                     Schedule via Calendly <ArrowRight size={14} className="ml-1" />
                   </Button>
                 </div>
@@ -80,22 +106,22 @@ export default function Contact() {
 
               {/* Form */}
               <div className="lg:col-span-2">
-                <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+                <form className="space-y-6" onSubmit={handleSubmit}>
                   <div className="grid md:grid-cols-2 gap-6">
                     <div className="space-y-2">
                       <Label htmlFor="name" className="text-xs uppercase tracking-widest font-bold">Full Name</Label>
-                      <Input id="name" placeholder="John Doe" className="bg-white/5 border-white/10 rounded-none h-12 focus:border-primary/50" data-testid="input-name" />
+                      <Input id="name" required placeholder="John Doe" className="bg-white/5 border-white/10 rounded-none h-12 focus:border-primary/50" data-testid="input-name" />
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="email" className="text-xs uppercase tracking-widest font-bold">Work Email</Label>
-                      <Input id="email" type="email" placeholder="john@fintech.com" className="bg-white/5 border-white/10 rounded-none h-12 focus:border-primary/50" data-testid="input-email" />
+                      <Input id="email" required type="email" placeholder="john@fintech.com" className="bg-white/5 border-white/10 rounded-none h-12 focus:border-primary/50" data-testid="input-email" />
                     </div>
                   </div>
 
                   <div className="grid md:grid-cols-2 gap-6">
                     <div className="space-y-2">
                       <Label htmlFor="company" className="text-xs uppercase tracking-widest font-bold">Company Name</Label>
-                      <Input id="company" placeholder="Fintech Global" className="bg-white/5 border-white/10 rounded-none h-12 focus:border-primary/50" data-testid="input-company" />
+                      <Input id="company" required placeholder="Fintech Global" className="bg-white/5 border-white/10 rounded-none h-12 focus:border-primary/50" data-testid="input-company" />
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="service" className="text-xs uppercase tracking-widest font-bold">Interested In</Label>
@@ -110,11 +136,16 @@ export default function Contact() {
 
                   <div className="space-y-2">
                     <Label htmlFor="message" className="text-xs uppercase tracking-widest font-bold">Message</Label>
-                    <Textarea id="message" placeholder="Tell us about your project goals..." className="bg-white/5 border-white/10 rounded-none min-h-[150px] focus:border-primary/50" data-testid="textarea-message" />
+                    <Textarea id="message" required placeholder="Tell us about your project goals..." className="bg-white/5 border-white/10 rounded-none min-h-[150px] focus:border-primary/50" data-testid="textarea-message" />
                   </div>
 
-                  <Button className="w-full md:w-auto px-12 py-6 bg-primary text-primary-foreground hover:bg-primary/90 rounded-none font-bold uppercase tracking-widest" data-testid="button-submit">
-                    Send Inquiry
+                  <Button 
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full md:w-auto px-12 py-6 bg-primary text-primary-foreground hover:bg-primary/90 rounded-none font-bold uppercase tracking-widest" 
+                    data-testid="button-submit"
+                  >
+                    {isSubmitting ? "Sending..." : "Send Inquiry"}
                   </Button>
                 </form>
               </div>
