@@ -2,51 +2,59 @@ import { Link } from "wouter";
 
 export function Footer() {
   return (
-    <footer className="bg-background border-t border-white/10 pt-20 pb-10">
+    <footer className="bg-background border-t border-white/10 py-12">
       <div className="container mx-auto px-6">
-        <div className="grid md:grid-cols-4 gap-12 mb-16">
-          <div className="col-span-2">
-            <div className="text-2xl font-bold font-display tracking-tighter block mb-6">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 items-start">
+          <div className="col-span-2 md:col-span-1">
+            <div className="text-xl font-bold font-display tracking-tighter block mb-4">
               CLICKEON<span className="text-primary">.</span>
             </div>
-            <p className="text-muted-foreground max-w-md mb-8">
-              We are a specialized marketing agency focused on Forex & Crypto brands. 
-              Since 2022, we've been helping financial companies scale aggressively with data-driven precision.
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Institutional precision for global fintech brands.
             </p>
           </div>
           
           <div>
-            <h4 className="font-bold mb-6">Services</h4>
-            <ul className="space-y-4 text-sm text-muted-foreground">
+            <h4 className="text-xs font-bold uppercase tracking-widest mb-4 text-primary">Services</h4>
+            <ul className="space-y-2 text-xs text-muted-foreground">
               <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">SEO Solutions</span></Link></li>
-              <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">Performance Marketing</span></Link></li>
-              <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">Martech Integration</span></Link></li>
-              <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">Brand Reputation</span></Link></li>
-              <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">Market Expansion</span></Link></li>
+              <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">Performance</span></Link></li>
+              <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">Martech</span></Link></li>
+              <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">Reputation</span></Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-bold mb-6">Contact</h4>
-            <ul className="space-y-4 text-sm text-muted-foreground">
-              <li>395 Sheikh Zayed Road, Dubai</li>
+            <h4 className="text-xs font-bold uppercase tracking-widest mb-4 text-primary">Markets</h4>
+            <ul className="space-y-2 text-xs text-muted-foreground">
+              <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">Forex</span></Link></li>
+              <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">Crypto</span></Link></li>
+              <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">Expansion</span></Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-xs font-bold uppercase tracking-widest mb-4 text-primary">Company</h4>
+            <ul className="space-y-2 text-xs text-muted-foreground">
+              <li><Link href="/about"><span className="hover:text-primary transition-colors cursor-pointer">About</span></Link></li>
+              <li><Link href="/join-team"><span className="hover:text-primary transition-colors cursor-pointer">Careers</span></Link></li>
+              <li><Link href="/privacy"><span className="hover:text-primary transition-colors cursor-pointer">Privacy</span></Link></li>
+              <li><Link href="/terms"><span className="hover:text-primary transition-colors cursor-pointer">Terms</span></Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-xs font-bold uppercase tracking-widest mb-4 text-primary">Contact</h4>
+            <ul className="space-y-2 text-xs text-muted-foreground">
+              <li className="truncate">Dubai, UAE</li>
               <li>
                 <a href="mailto:sales@clickeon.com" className="hover:text-primary transition-colors">sales@clickeon.com</a>
               </li>
             </ul>
           </div>
-          <div>
-            <h4 className="font-bold mb-6">Company</h4>
-            <ul className="space-y-4 text-sm text-muted-foreground">
-              <li><Link href="/about"><span className="hover:text-primary transition-colors cursor-pointer">About Us</span></Link></li>
-              <li><Link href="/join-team"><span className="hover:text-primary transition-colors cursor-pointer">Join Our Team</span></Link></li>
-              <li><Link href="/privacy"><span className="hover:text-primary transition-colors cursor-pointer">Privacy Policy</span></Link></li>
-              <li><Link href="/terms"><span className="hover:text-primary transition-colors cursor-pointer">Terms of Service</span></Link></li>
-            </ul>
-          </div>
         </div>
 
-        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-muted-foreground">
+        <div className="border-t border-white/5 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center text-[10px] text-muted-foreground uppercase tracking-widest">
           <p>&copy; {new Date().getFullYear()} Clickeon. All rights reserved.</p>
         </div>
       </div>
