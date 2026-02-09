@@ -106,7 +106,7 @@ export default function Home() {
             </div>
 
             <Link href="/contact">
-              <span className="inline-flex items-center text-xs font-bold uppercase tracking-widest text-primary hover:text-white transition-colors cursor-pointer">
+              <span className="inline-flex items-center text-xs font-bold uppercase tracking-widest text-primary hover:text-white transition-colors cursor-pointer cursor-pointer">
                 Learn More About Our Strategy <ChevronRight size={14} className="ml-1" />
               </span>
             </Link>

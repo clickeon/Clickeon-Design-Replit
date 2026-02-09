@@ -65,6 +65,12 @@
   @apply bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400;
 }
 
+@layer base {
+  a, button, [role="button"], .cursor-pointer {
+    cursor: pointer !important;
+  }
+}
+
 .text-gradient-primary {
   @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-cyan-400;
 }
