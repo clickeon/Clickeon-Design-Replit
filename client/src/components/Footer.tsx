@@ -21,6 +21,7 @@ export function Footer() {
               <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">SEO Solutions</span></Link></li>
               <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">Performance Marketing</span></Link></li>
               <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">Martech Integration</span></Link></li>
+              <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">Brand Reputation</span></Link></li>
               <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">Market Expansion</span></Link></li>
             </ul>
           </div>
@@ -30,7 +31,7 @@ export function Footer() {
             <ul className="space-y-4 text-sm text-muted-foreground">
               <li>395 Sheikh Zayed Road, Dubai</li>
               <li>
-                <a href="mailto:team@clickeon.com" className="hover:text-primary transition-colors">team@clickeon.com</a>
+                <a href="mailto:sales@clickeon.com" className="hover:text-primary transition-colors">sales@clickeon.com</a>
               </li>
             </ul>
           </div>
