@@ -131,18 +131,18 @@ export default function Contact() {
                   <div className="grid md:grid-cols-2 gap-6">
                     <div className="space-y-2">
                       <Label htmlFor="name" className="text-xs uppercase tracking-widest font-bold">Full Name</Label>
-                      <Input id="name" required placeholder="John Doe" className="bg-white/5 border-white/10 rounded-none h-12 focus:border-primary/50" data-testid="input-name" />
+                      <Input id="name" name="name" required placeholder="John Doe" className="bg-white/5 border-white/10 rounded-none h-12 focus:border-primary/50" data-testid="input-name" />
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="email" className="text-xs uppercase tracking-widest font-bold">Work Email</Label>
-                      <Input id="email" required type="email" placeholder="john@fintech.com" className="bg-white/5 border-white/10 rounded-none h-12 focus:border-primary/50" data-testid="input-email" />
+                      <Input id="email" name="email" required type="email" placeholder="john@fintech.com" className="bg-white/5 border-white/10 rounded-none h-12 focus:border-primary/50" data-testid="input-email" />
                     </div>
                   </div>
 
                   <div className="grid md:grid-cols-2 gap-6">
                     <div className="space-y-2">
                       <Label htmlFor="company" className="text-xs uppercase tracking-widest font-bold">Company Name</Label>
-                      <Input id="company" required placeholder="Fintech Global" className="bg-white/5 border-white/10 rounded-none h-12 focus:border-primary/50" data-testid="input-company" />
+                      <Input id="company" name="company" required placeholder="Fintech Global" className="bg-white/5 border-white/10 rounded-none h-12 focus:border-primary/50" data-testid="input-company" />
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="service" className="text-xs uppercase tracking-widest font-bold">Interested In</Label>
@@ -157,7 +157,7 @@ export default function Contact() {
 
                   <div className="space-y-2">
                     <Label htmlFor="message" className="text-xs uppercase tracking-widest font-bold">Message</Label>
-                    <Textarea id="message" required placeholder="Tell us about your project goals..." className="bg-white/5 border-white/10 rounded-none min-h-[150px] focus:border-primary/50" data-testid="textarea-message" />
+                    <Textarea id="message" name="message" required placeholder="Tell us about your project goals..." className="bg-white/5 border-white/10 rounded-none min-h-[150px] focus:border-primary/50" data-testid="textarea-message" />
                   </div>
 
                   <Button 
