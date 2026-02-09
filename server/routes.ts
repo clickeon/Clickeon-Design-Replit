@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertInquirySchema } from "@shared/schema";
+import { getUncachableResendClient } from "./email";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/inquiries", async (req, res) => {
@@ -13,9 +14,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       const inquiry = await storage.createInquiry(result.data);
       
-      // In a real production environment, you would use a service like Resend or SendGrid here.
-      // For now, we are logging the successful submission and storing it in the database.
-      console.log(`New inquiry received from ${inquiry.email} to sales@clickeon.com`);
+      try {
+        const { client, fromEmail } = await getUncachableResendClient();
+        await client.emails.send({
+          from: fromEmail || "onboarding@resend.dev",
+          to: "sales@clickeon.com",
+          subject: `New Inquiry from ${inquiry.name} (${inquiry.company})`,
+          html: `
+            <h3>New Inquiry Details</h3>
+            <p><strong>Name:</strong> ${inquiry.name}</p>
+            <p><strong>Email:</strong> ${inquiry.email}</p>
+            <p><strong>Company:</strong> ${inquiry.company}</p>
+            <p><strong>Service:</strong> ${inquiry.service}</p>
+            <p><strong>Message:</strong></p>
+            <p>${inquiry.message}</p>
+          `,
+        });
+        console.log(`Email sent successfully for inquiry ${inquiry.id}`);
+      } catch (emailError) {
+        console.error("Email sending failed:", emailError);
+        // We still return success because the inquiry was saved to the DB
+      }
       
       res.json(inquiry);
     } catch (error) {
