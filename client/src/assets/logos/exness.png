@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Error><Code>NoSuchBucket</Code><Message>The specified bucket does not exist</Message><BucketName>exness-static</BucketName><RequestId>Z9J63NQBWKZFSFT1</RequestId><HostId>DTgrtttPHkKVbg14XJZCaFFzwQXPy9ny2VEYBu43Jm6z7CI+nbrOrWKm3usD84H6iah7CA3EArWs7beokoiOFw==</HostId></Error>
