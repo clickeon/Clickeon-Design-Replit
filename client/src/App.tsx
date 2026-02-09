@@ -8,6 +8,8 @@ import Home from "@/pages/Home";
 import Contact from "@/pages/Contact";
 import JoinTeam from "@/pages/JoinTeam";
 import About from "@/pages/About";
+import PrivacyPolicy from "@/pages/PrivacyPolicy";
+import TermsOfService from "@/pages/TermsOfService";
 import { useEffect } from "react";
 import { useLocation } from "wouter";
 
@@ -26,6 +28,8 @@ function Router() {
       <Route path="/about" component={About} />
       <Route path="/contact" component={Contact} />
       <Route path="/join-team" component={JoinTeam} />
+      <Route path="/privacy" component={PrivacyPolicy} />
+      <Route path="/terms" component={TermsOfService} />
       <Route component={NotFound} />
     </Switch>
   );
