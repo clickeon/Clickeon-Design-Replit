@@ -2,6 +2,9 @@ import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { Services } from "@/components/Services";
 import { Footer } from "@/components/Footer";
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
+import { ChevronRight } from "lucide-react";
 
 export default function Home() {
   return (
@@ -69,6 +72,14 @@ export default function Home() {
               </div>
             ))}
           </div>
+          <div className="mt-12 flex justify-center">
+            <Link href="/contact">
+              <Button variant="outline" className="border-primary/20 hover:border-primary/50 text-primary rounded-none h-12 px-8 uppercase tracking-widest text-xs font-bold">
+                Access Full Publisher Network
+                <ChevronRight className="ml-2 w-4 h-4" />
+              </Button>
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -84,7 +95,7 @@ export default function Home() {
               Our data-centric approach ensures every campaign is tracked, optimized, and pushed to the limit, delivering measurable ROI and explosive growth.
             </p>
             
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-2 gap-6 mb-8">
               <div className="border-l-2 border-primary pl-4">
                 <h4 className="font-bold text-lg mb-1">Data-Centric</h4>
                 <p className="text-sm text-muted-foreground">Decisions based on hard metrics, not guesses.</p>
@@ -94,6 +105,12 @@ export default function Home() {
                 <p className="text-sm text-muted-foreground">Aggressive growth tactics for competitive markets.</p>
               </div>
             </div>
+
+            <Link href="/contact">
+              <span className="inline-flex items-center text-xs font-bold uppercase tracking-widest text-primary hover:text-white transition-colors cursor-pointer">
+                Learn More About Our Strategy <ChevronRight size={14} className="ml-1" />
+              </span>
+            </Link>
           </div>
           <div className="relative">
              <div className="absolute -inset-4 bg-primary/20 blur-2xl rounded-full opacity-20"></div>
