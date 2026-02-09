@@ -4,7 +4,7 @@ import { storage } from "./storage";
 import { insertInquirySchema } from "@shared/schema";
 import { getUncachableResendClient } from "./email";
 
-export async function registerRoutes(app: Express): Promise<Server> {
+export async function registerRoutes(httpServer: Server, app: Express): Promise<Server> {
   app.post("/api/inquiries", async (req, res) => {
     try {
       const result = insertInquirySchema.safeParse(req.body);
@@ -33,7 +33,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
         console.log(`Email sent successfully for inquiry ${inquiry.id}`);
       } catch (emailError) {
         console.error("Email sending failed:", emailError);
-        // We still return success because the inquiry was saved to the DB
       }
       
       res.json(inquiry);
@@ -43,6 +42,5 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  const httpServer = createServer(app);
   return httpServer;
 }
