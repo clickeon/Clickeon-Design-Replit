@@ -51,27 +51,27 @@ export default function JoinTeam() {
               <div className="flex justify-between items-start mb-6">
                 <div>
                   <div className="text-primary text-xs font-bold uppercase tracking-widest mb-2">Hiring Now</div>
-                  <h3 className="text-2xl font-bold font-display">Sales Representative</h3>
+                  <h3 className="text-2xl font-bold font-display">SEO Website Manager & Developer (WordPress)</h3>
                 </div>
                 <div className="bg-primary/20 text-primary text-[10px] px-2 py-1 font-bold uppercase tracking-wider">Full Time</div>
               </div>
               
               <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
-                We are looking for a driven Sales Representative to join our fintech marketing agency. You will be responsible for identifying new opportunities within the Forex and Crypto sectors and building long-term relationships with global brokers.
+                We are looking for a skilled SEO Website Manager & Developer with strong WordPress expertise to join our fintech marketing agency. You will be responsible for managing and optimizing our clients' digital presence, ensuring high performance, technical SEO excellence, and seamless user experiences.
               </p>
 
               <div className="space-y-3 mb-8">
                 <div className="flex items-center gap-2 text-xs font-medium">
                   <div className="w-1 h-1 bg-primary rounded-full"></div>
-                  Experience in Fintech/Forex sales is a plus
+                  Advanced WordPress & PHP knowledge
                 </div>
                 <div className="flex items-center gap-2 text-xs font-medium">
                   <div className="w-1 h-1 bg-primary rounded-full"></div>
-                  Remote-friendly environment
+                  Proven Technical SEO track record
                 </div>
                 <div className="flex items-center gap-2 text-xs font-medium">
                   <div className="w-1 h-1 bg-primary rounded-full"></div>
-                  High commission-based incentives
+                  Remote-friendly global team
                 </div>
               </div>
 
