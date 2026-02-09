@@ -12,9 +12,37 @@ export function Hero() {
         <img 
           src={heroBg} 
           alt="Abstract Fintech Background" 
-          className="w-full h-full object-cover opacity-40"
+          className="w-full h-full object-cover opacity-20"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/90 to-background"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/80 to-background"></div>
+        
+        {/* Animated Trading Graph Background */}
+        <div className="absolute inset-0 z-0 opacity-30 pointer-events-none overflow-hidden">
+          <svg className="w-full h-full" viewBox="0 0 1000 500" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="graphGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="var(--color-primary)" stopOpacity="0.3" />
+                <stop offset="100%" stopColor="var(--color-primary)" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <motion.path
+              d="M0,450 L50,440 L100,445 L150,420 L200,430 L250,390 L300,400 L350,350 L400,370 L450,320 L500,330 L550,280 L600,290 L650,220 L700,240 L750,180 L800,200 L850,120 L900,140 L950,50 L1000,70"
+              fill="none"
+              stroke="var(--color-primary)"
+              strokeWidth="2"
+              initial={{ pathLength: 0, opacity: 0 }}
+              animate={{ pathLength: 1, opacity: 1 }}
+              transition={{ duration: 4, ease: "easeInOut", repeat: Infinity, repeatDelay: 1 }}
+            />
+            <motion.path
+              d="M0,450 L50,440 L100,445 L150,420 L200,430 L250,390 L300,400 L350,350 L400,370 L450,320 L500,330 L550,280 L600,290 L650,220 L700,240 L750,180 L800,200 L850,120 L900,140 L950,50 L1000,70 L1000,500 L0,500 Z"
+              fill="url(#graphGradient)"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 0.5 }}
+              transition={{ duration: 2, delay: 2 }}
+            />
+          </svg>
+        </div>
       </div>
 
       <div className="container mx-auto px-6 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
