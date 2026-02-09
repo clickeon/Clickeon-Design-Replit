@@ -50,7 +50,7 @@ export function Hero() {
 
           <div className="mt-12 grid grid-cols-3 gap-8 border-t border-white/10 pt-8">
             <div>
-              <h3 className="text-3xl font-bold font-display">20+</h3>
+              <h3 className="text-3xl font-bold font-display">15+</h3>
               <p className="text-xs text-muted-foreground uppercase tracking-widest mt-1">Years Exp</p>
             </div>
             <div>
