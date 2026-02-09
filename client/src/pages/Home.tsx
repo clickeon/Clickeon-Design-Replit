@@ -15,9 +15,8 @@ export default function Home() {
       {/* USPs Section */}
       <section className="py-20 border-y border-white/5 bg-white/[0.02]">
         <div className="container mx-auto px-6">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
             {[
-              { label: "Google Certified", value: "Partner", sub: "Verified" },
               { label: "500+", value: "Analyzed", sub: "Trading Sites" },
               { label: "100+", value: "Clients", sub: "Forex & Crypto" },
               { label: "30+", value: "Countries", sub: "Served Global" },
