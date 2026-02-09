@@ -32,7 +32,7 @@ export function Hero() {
           </h1>
           
           <p className="text-xl text-muted-foreground mb-8 max-w-lg leading-relaxed">
-            We scale Forex, Crypto, and Fintech brands with compliant, ROI-focused marketing strategies. Experts since 2003.
+            We scale Forex, Crypto, and Fintech brands with compliant, ROI-focused marketing strategies. Experts since 2022.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4">

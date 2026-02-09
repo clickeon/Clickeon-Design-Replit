@@ -9,7 +9,7 @@ export function Footer() {
             </div>
             <p className="text-muted-foreground max-w-md mb-8">
               We are a specialized marketing agency focused on Forex & Crypto brands. 
-              Since 2003, we've been helping financial companies navigate the complex landscape of digital marketing with compliance and precision.
+              Since 2022, we've been helping financial companies navigate the complex landscape of digital marketing with compliance and precision.
             </p>
           </div>
           
