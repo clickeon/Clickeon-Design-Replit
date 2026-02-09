@@ -29,7 +29,7 @@ async function getCredentials() {
   }
   return {
     apiKey: connectionSettings.settings.api_key, 
-    fromEmail: connectionSettings.settings.from_email
+    fromEmail: connectionSettings.settings.from_email || "send@clickeon.com"
   };
 }
 

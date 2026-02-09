@@ -27,9 +27,12 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       const inquiry = await storage.createInquiry(result.data);
       
       try {
-        const { client, fromEmail } = await getUncachableResendClient();
+        const { client, fromEmail: resendFromEmail } = await getUncachableResendClient();
+        const finalFromEmail = resendFromEmail || "send@clickeon.com";
+        console.log(`Attempting to send email from: ${finalFromEmail}`);
+        
         await client.emails.send({
-          from: fromEmail || "onboarding@resend.dev",
+          from: finalFromEmail,
           to: "sales@clickeon.com",
           subject: `New Inquiry: ${inquiry.name}`,
           html: `
@@ -42,8 +45,9 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
             <p>${inquiry.message}</p>
           `,
         });
-      } catch (emailError) {
-        console.error("Email sending failed:", emailError);
+        console.log(`Email sent successfully for inquiry ${inquiry.id}`);
+      } catch (emailError: any) {
+        console.error("Email sending failed:", emailError?.message || emailError);
       }
       
       res.json(inquiry);
