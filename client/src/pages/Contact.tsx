@@ -45,17 +45,7 @@ export default function Contact() {
                       </div>
                       <div>
                         <h4 className="font-bold mb-1 font-display uppercase tracking-wider text-xs">Email Us</h4>
-                        <p className="text-muted-foreground text-sm">hello@clickeon.com</p>
-                      </div>
-                    </div>
-
-                    <div className="flex gap-4">
-                      <div className="p-3 bg-primary/20 text-primary h-fit">
-                        <Phone size={20} />
-                      </div>
-                      <div>
-                        <h4 className="font-bold mb-1 font-display uppercase tracking-wider text-xs">Call Us</h4>
-                        <p className="text-muted-foreground text-sm">+27 (0) 21 000 0000</p>
+                        <p className="text-muted-foreground text-sm">team@clickeon.com</p>
                       </div>
                     </div>
 
@@ -64,10 +54,10 @@ export default function Contact() {
                         <MapPin size={20} />
                       </div>
                       <div>
-                        <h4 className="font-bold mb-1 font-display uppercase tracking-wider text-xs">Offices</h4>
+                        <h4 className="font-bold mb-1 font-display uppercase tracking-wider text-xs">Office</h4>
                         <p className="text-muted-foreground text-sm leading-relaxed">
-                          Cape Town, South Africa<br />
-                          London, United Kingdom
+                          395 Sheikh Zayed Road,<br />
+                          Business Bay, Dubai
                         </p>
                       </div>
                     </div>

@@ -28,10 +28,9 @@ export function Footer() {
           <div>
             <h4 className="font-bold mb-6">Contact</h4>
             <ul className="space-y-4 text-sm text-muted-foreground">
-              <li>Cape Town, South Africa</li>
-              <li>London, United Kingdom</li>
+              <li>395 Sheikh Zayed Road, Dubai</li>
               <li>
-                <a href="mailto:hello@clickeon.com" className="hover:text-primary transition-colors">hello@clickeon.com</a>
+                <a href="mailto:team@clickeon.com" className="hover:text-primary transition-colors">team@clickeon.com</a>
               </li>
             </ul>
           </div>
