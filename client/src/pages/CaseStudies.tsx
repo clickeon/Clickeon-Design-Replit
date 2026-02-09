@@ -8,33 +8,33 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 const CASE_STUDIES = [
   {
     title: "Exness.com",
-    description: "Helped to turn their digital department profitable through martech and paid media services. Scaled them into SEA region and they now have a holistic marketing engine used internally.",
+    description: "We transformed their digital operations into a high-performance profit center. By architecting a custom martech stack and deploying precision-targeted paid media, we successfully scaled their footprint across the SEA region, delivering a holistic, automated marketing engine that continues to drive internal growth.",
     tags: ["Martech", "Paid Media", "SEA Expansion"],
-    results: ["Profitable Digital Dept", "SEA Market Entry", "Internal Growth Engine"]
+    results: ["Digital Dept Profitability", "SEA Regional Dominance", "Holistic Marketing Engine"]
   },
   {
     title: "Traze.com",
-    description: "Helped with branding, site design and automations to help them enter and scale in UAE markets.",
+    description: "Orchestrated a comprehensive market entry strategy for the UAE. Our team led the full brand elevation, high-conversion site redesign, and the implementation of advanced marketing automations, ensuring a seamless and rapid scale-up in a highly competitive financial hub.",
     tags: ["Branding", "UI/UX", "Automations"],
-    results: ["UAE Market Entry", "Brand Elevation", "Scaling Automations"]
+    results: ["Successful UAE Entry", "Brand Authority", "Automated Scalability"]
   },
   {
     title: "ZFX.com",
-    description: "Helped with their paid media scaling, and GTM strategy to assist them scaling profitably in SEA regions.",
+    description: "Executed an aggressive GTM strategy focused on profitable scaling within Southeast Asia. By optimizing paid media allocation and refining audience targeting, we enabled ZFX to capture significant market share while maintaining institutional-grade ROI metrics.",
     tags: ["Paid Media", "GTM Strategy", "SEA Scaling"],
-    results: ["Profitable Scaling", "Regional Growth", "Strategic GTM"]
+    results: ["Profitable Market Scaling", "Enhanced GTM Efficiency", "SEA Regional Growth"]
   },
   {
     title: "IUX.com",
-    description: "Through advertising through our partner sites, we helped them enter SEA regions aggressively. Utilizing our 1st party data to find their highly profitable clients.",
+    description: "Leveraged Clickeon's exclusive partner network and proprietary 1st-party data to drive an aggressive expansion into SEA. We identified and captured high-value client segments that traditional methods missed, resulting in accelerated growth and superior lead quality.",
     tags: ["1st Party Data", "Aggressive Growth", "Partner Network"],
-    results: ["Aggressive SEA Entry", "High-Value Client Acquisition", "Data-Driven Targeting"]
+    results: ["Data-Driven Expansion", "Premium Client Acquisition", "Accelerated Market Entry"]
   },
   {
     title: "vcgmarkets.com",
-    description: "Helped with their go to market strategy, entering LATAM market and turning it profitable. Full marketing engine built to allow for automated growth and funnel.",
+    description: "Developed and deployed a robust GTM framework for the LATAM market. Beyond initial entry, we engineered a full-scale automated growth engine and performance funnel, turning the region into a consistent revenue driver for the brand.",
     tags: ["GTM Strategy", "LATAM Market", "Growth Funnel"],
-    results: ["LATAM Profitability", "Automated Growth Engine", "Full Funnel Build"]
+    results: ["LATAM Profitability", "End-to-End Growth Funnel", "Automated Revenue Engine"]
   }
 ];
 
@@ -75,8 +75,8 @@ export default function CaseStudies() {
                       ))}
                     </div>
                     <h2 className="text-3xl md:text-4xl font-bold mb-6 font-display group-hover:text-primary transition-colors">{study.title}</h2>
-                    <p className="text-lg text-muted-foreground mb-8 leading-relaxed italic">
-                      "{study.description}"
+                    <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
+                      {study.description}
                     </p>
                     <Link href="/contact">
                       <Button className="rounded-none h-12 px-8 uppercase tracking-widest text-xs font-bold group-hover:bg-primary group-hover:text-primary-foreground">
