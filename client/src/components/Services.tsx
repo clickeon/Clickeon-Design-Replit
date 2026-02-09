@@ -34,7 +34,7 @@ export function Services() {
     <section id="services" className="py-24 bg-background relative border-t border-white/5">
       <div className="container mx-auto px-6">
         <div className="mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold mb-6">Precision Marketing <br /> for Financial Markets.</h2>
+          <h2 className="text-3xl md:text-5xl font-bold mb-6">Our Services</h2>
           <div className="w-24 h-1 bg-primary"></div>
         </div>
 
