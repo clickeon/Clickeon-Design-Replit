@@ -21,6 +21,11 @@ const services = [
     icon: Globe,
     title: "Market Expansion",
     description: "Break into new territories. We execute high-velocity entry strategies that capture market share from established competitors."
+  },
+  {
+    icon: LayoutGrid,
+    title: "PR Management",
+    description: "Direct access to dozens of financial news sites and elite publisher partnerships to boost your authority and traffic."
   }
 ];
 
@@ -33,7 +38,7 @@ export function Services() {
           <div className="w-24 h-1 bg-primary"></div>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
           {services.map((service, index) => (
             <div key={index} className="group p-8 border border-white/10 hover:border-primary/50 bg-white/5 hover:bg-white/[0.07] transition-all duration-300">
               <div className="mb-6 p-3 bg-white/5 w-fit rounded group-hover:bg-primary/20 group-hover:text-primary transition-colors">

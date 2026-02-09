@@ -38,7 +38,40 @@ export default function Home() {
       </section>
 
       <Services />
-      
+
+      {/* PR Partners Section */}
+      <section className="py-24 bg-secondary/10 border-t border-white/5">
+        <div className="container mx-auto px-6">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+            <div className="max-w-2xl">
+              <h2 className="text-3xl md:text-5xl font-bold mb-6 font-display">Elite Publisher <span className="text-gradient-primary">Network</span>.</h2>
+              <p className="text-muted-foreground leading-relaxed">
+                We manage PR through our exclusive network of financial websites and trusted publishers. High-traffic, industry-specific placements that drive authoritative growth.
+              </p>
+            </div>
+            <div className="text-right hidden md:block">
+              <div className="text-4xl font-bold font-display text-primary">+12</div>
+              <div className="text-xs uppercase tracking-widest text-muted-foreground">Additional Premium Sites</div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { name: "Broker-Inspect.com", desc: "Independent broker reviews and financial services analysis." },
+              { name: "Pippenguin.net", desc: "Forex trading education and market insights platform." },
+              { name: "Tradelize.com", desc: "Social trading platform and community for traders." },
+              { name: "bitcointechweekly.com", desc: "Weekly cryptocurrency news and market analysis." }
+            ].map((site, i) => (
+              <div key={i} className="glass-panel p-6 border-white/5 hover:border-primary/30 transition-all group">
+                <div className="text-xs font-bold text-primary uppercase tracking-widest mb-3 opacity-70 group-hover:opacity-100 transition-opacity">Trusted Publisher</div>
+                <h4 className="text-lg font-bold mb-3 font-display">{site.name}</h4>
+                <p className="text-xs text-muted-foreground leading-relaxed">{site.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* About / Trust Section */}
       <section id="about" className="py-24 bg-secondary/20">
         <div className="container mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
