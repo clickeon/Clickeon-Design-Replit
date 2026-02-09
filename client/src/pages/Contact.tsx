@@ -97,7 +97,7 @@ export default function Contact() {
                   <Button 
                     variant="link" 
                     className="p-0 text-primary font-bold uppercase tracking-widest text-xs h-auto"
-                    onClick={() => window.open('https://calendly.com/clickeon', '_blank')}
+                    onClick={() => window.open('https://calendly.com/mohammad-clickeon/clickeon-meeting-request', '_blank')}
                   >
                     Schedule via Calendly <ArrowRight size={14} className="ml-1" />
                   </Button>
