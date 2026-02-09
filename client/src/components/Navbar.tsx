@@ -21,7 +21,9 @@ export function Navbar() {
             <span className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-pointer">Home</span>
           </Link>
           <a href="/#services" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Services</a>
-          <a href="/#about" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">About</a>
+          <Link href="/about">
+            <span className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-pointer">About</span>
+          </Link>
           <Link href="/join-team">
             <span className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-pointer">Careers</span>
           </Link>
@@ -55,7 +57,9 @@ export function Navbar() {
                 <span className="text-lg font-medium cursor-pointer" onClick={() => setIsOpen(false)}>Home</span>
               </Link>
               <a href="/#services" className="text-lg font-medium" onClick={() => setIsOpen(false)}>Services</a>
-              <a href="/#about" className="text-lg font-medium" onClick={() => setIsOpen(false)}>About</a>
+              <Link href="/about">
+                <span className="text-lg font-medium cursor-pointer" onClick={() => setIsOpen(false)}>About</span>
+              </Link>
               <Link href="/join-team">
                 <span className="text-lg font-medium cursor-pointer" onClick={() => setIsOpen(false)}>Careers</span>
               </Link>
