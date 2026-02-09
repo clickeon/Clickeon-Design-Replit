@@ -1,4 +1,5 @@
 import { LayoutGrid, LineChart, Search, Globe, ChevronRight } from "lucide-react";
+import { Link } from "wouter";
 
 const services = [
   {
@@ -42,9 +43,11 @@ export function Services() {
               <p className="text-muted-foreground text-sm leading-relaxed mb-6">
                 {service.description}
               </p>
-              <a href="#" className="inline-flex items-center text-xs font-bold uppercase tracking-widest text-primary hover:text-white transition-colors">
-                Learn More <ChevronRight size={14} className="ml-1" />
-              </a>
+              <Link href="/contact">
+                <span className="inline-flex items-center text-xs font-bold uppercase tracking-widest text-primary hover:text-white transition-colors cursor-pointer">
+                  Learn More <ChevronRight size={14} className="ml-1" />
+                </span>
+              </Link>
             </div>
           ))}
         </div>

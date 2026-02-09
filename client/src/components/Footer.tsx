@@ -1,3 +1,5 @@
+import { Link } from "wouter";
+
 export function Footer() {
   return (
     <footer className="bg-background border-t border-white/10 pt-20 pb-10">
@@ -16,10 +18,10 @@ export function Footer() {
           <div>
             <h4 className="font-bold mb-6">Services</h4>
             <ul className="space-y-4 text-sm text-muted-foreground">
-              <li><a href="#" className="hover:text-primary transition-colors">SEO Solutions</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Performance Marketing</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Martech Integration</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Branding & Design</a></li>
+              <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">SEO Solutions</span></Link></li>
+              <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">Performance Marketing</span></Link></li>
+              <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">Martech Integration</span></Link></li>
+              <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">Branding & Design</span></Link></li>
             </ul>
           </div>
 

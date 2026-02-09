@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, BarChart3, Globe, ShieldCheck } from "lucide-react";
 import heroBg from "@/assets/hero-bg.png";
+import { Link } from "wouter";
 
 export function Hero() {
   return (
@@ -36,10 +37,12 @@ export function Hero() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4">
-            <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-none h-12 px-8 text-base">
-              Get Your Strategy
-              <ArrowRight className="ml-2 w-4 h-4" />
-            </Button>
+            <Link href="/contact">
+              <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-none h-12 px-8 text-base">
+                Get Your Strategy
+                <ArrowRight className="ml-2 w-4 h-4" />
+              </Button>
+            </Link>
             <Button size="lg" variant="outline" className="border-white/20 hover:bg-white/5 rounded-none h-12 px-8 text-base">
               View Case Studies
             </Button>
