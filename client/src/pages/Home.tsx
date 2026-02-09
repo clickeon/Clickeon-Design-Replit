@@ -8,6 +8,35 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary/30">
       <Navbar />
       <Hero />
+      
+      {/* USPs Section */}
+      <section className="py-20 border-y border-white/5 bg-white/[0.02]">
+        <div className="container mx-auto px-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+            {[
+              { label: "Google Certified", value: "Partner", sub: "Verified" },
+              { label: "500+", value: "Analyzed", sub: "Trading Sites" },
+              { label: "100+", value: "Clients", sub: "Forex & Crypto" },
+              { label: "30+", value: "Countries", sub: "Served Global" },
+              { label: "10+", value: "AI Tools", sub: "Deployed" },
+              { label: "$20M", value: "Budget", sub: "Media Managed" },
+            ].map((usp, i) => (
+              <div key={i} className="text-center group">
+                <div className="text-primary font-display text-2xl md:text-3xl font-bold mb-1 group-hover:scale-110 transition-transform duration-300">
+                  {usp.label}
+                </div>
+                <div className="text-sm font-bold uppercase tracking-tighter mb-1">
+                  {usp.value}
+                </div>
+                <div className="text-[10px] text-muted-foreground uppercase tracking-widest">
+                  {usp.sub}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <Services />
       
       {/* About / Trust Section */}
