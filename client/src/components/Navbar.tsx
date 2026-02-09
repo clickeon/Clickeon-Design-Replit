@@ -19,6 +19,9 @@ export function Navbar() {
         <div className="hidden md:flex items-center gap-8">
           <a href="/#services" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Services</a>
           <a href="/#about" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">About</a>
+          <Link href="/join-team">
+            <span className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-pointer">Careers</span>
+          </Link>
           <Link href="/contact">
             <span className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-pointer">Contact</span>
           </Link>
@@ -47,6 +50,9 @@ export function Navbar() {
             <div className="flex flex-col p-6 gap-4">
               <a href="/#services" className="text-lg font-medium" onClick={() => setIsOpen(false)}>Services</a>
               <a href="/#about" className="text-lg font-medium" onClick={() => setIsOpen(false)}>About</a>
+              <Link href="/join-team">
+                <span className="text-lg font-medium cursor-pointer" onClick={() => setIsOpen(false)}>Careers</span>
+              </Link>
               <Link href="/contact">
                 <span className="text-lg font-medium cursor-pointer" onClick={() => setIsOpen(false)}>Contact</span>
               </Link>
