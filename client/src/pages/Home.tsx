@@ -47,7 +47,7 @@ export default function Home() {
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
             <div className="max-w-2xl">
-              <h2 className="text-3xl md:text-5xl font-bold mb-6 font-display">Elite Publisher <span className="text-gradient-primary">Network</span>.</h2>
+              <h2 className="text-3xl md:text-5xl font-bold mb-6 font-display">Exclusive Publisher <span className="text-gradient-primary">Network</span>.</h2>
               <p className="text-muted-foreground leading-relaxed">
                 Our in-house SEO team builds and manages a portfolio of high-authority financial websites. Each site captures high-intent traffic from Organic Search and LLMs, delivering qualified audiences directly to our clients.
               </p>
@@ -60,9 +60,9 @@ export default function Home() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { name: "Broker-Inspect.com", desc: "Independent broker reviews and financial services analysis." },
-              { name: "Pippenguin.net", desc: "Forex trading education and market insights platform." },
-              { name: "Tradelize.com", desc: "Social trading platform and community for traders." },
+              { name: "Broker-Inspect.com", desc: "Forex broker comparison and review platform attracting high-intent traders actively researching and evaluating brokers." },
+              { name: "Pippenguin.net", desc: "Broker reviews, trading education, and market insights — capturing high-intent traffic from traders seeking trusted recommendations." },
+              { name: "Tradelize.com", desc: "Crypto review and education platform reaching high-intent users researching exchanges, wallets, and digital asset strategies." },
               { name: "bitcointechweekly.com", desc: "Weekly cryptocurrency news and market analysis." }
             ].map((site, i) => (
               <div key={i} className="glass-panel p-6 border-white/5 hover:border-primary/30 transition-all group">
