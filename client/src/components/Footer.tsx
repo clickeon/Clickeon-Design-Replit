@@ -17,10 +17,10 @@ export function Footer() {
           <div>
             <h4 className="text-xs font-bold uppercase tracking-widest mb-4 text-primary">Services</h4>
             <ul className="space-y-2 text-xs text-muted-foreground">
-              <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">SEO Solutions</span></Link></li>
-              <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">Performance</span></Link></li>
-              <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">Martech</span></Link></li>
-              <li><Link href="/contact"><span className="hover:text-primary transition-colors cursor-pointer">Reputation</span></Link></li>
+              <li><a href="/services#fintech-seo" className="hover:text-primary transition-colors cursor-pointer">Fintech SEO</a></li>
+              <li><a href="/services#media-buying" className="hover:text-primary transition-colors cursor-pointer">Media Buying</a></li>
+              <li><a href="/services#martech" className="hover:text-primary transition-colors cursor-pointer">Martech</a></li>
+              <li><a href="/services#pr-management" className="hover:text-primary transition-colors cursor-pointer">PR Management</a></li>
             </ul>
           </div>
 

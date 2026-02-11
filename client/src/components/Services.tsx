@@ -1,31 +1,30 @@
-import { LayoutGrid, LineChart, Search, Globe, ChevronRight } from "lucide-react";
+import { LayoutGrid, DollarSign, Search, Megaphone, ChevronRight } from "lucide-react";
 import { Link } from "wouter";
 
 const services = [
   {
     icon: Search,
     title: "Fintech SEO",
-    description: "Dominate search results for high-value financial keywords. We build E-E-A-T compliant strategies that drive organic deposits."
+    description: "Dominate search results for high-value financial keywords. We build E-E-A-T compliant strategies that drive organic deposits.",
+    href: "/services#fintech-seo"
   },
   {
-    icon: LineChart,
-    title: "Performance Marketing",
-    description: "PPC campaigns engineered for ROI. We navigate the complexities of financial advertising on Google, Meta, and niche networks."
-  },
-  {
-    icon: LayoutGrid,
-    title: "Martech Integration",
-    description: "Streamline your funnel. We implement and optimize CRMs, attribution tracking, and marketing automation for fintech scaling."
-  },
-  {
-    icon: Globe,
-    title: "Market Expansion",
-    description: "Break into new territories. We execute high-velocity entry strategies that capture market share from established competitors."
+    icon: DollarSign,
+    title: "Media Buying",
+    description: "Paid campaigns engineered for ROI. We navigate the complexities of financial advertising on Google, Meta, and niche networks.",
+    href: "/services#media-buying"
   },
   {
     icon: LayoutGrid,
+    title: "Martech",
+    description: "Streamline your funnel. We implement and optimize CRMs, attribution tracking, and marketing automation for fintech scaling.",
+    href: "/services#martech"
+  },
+  {
+    icon: Megaphone,
     title: "PR Management",
-    description: "Direct access to dozens of financial news sites and elite publisher partnerships to boost your authority and traffic."
+    description: "Direct access to dozens of financial news sites and our exclusive publisher network to boost your authority and traffic.",
+    href: "/services#pr-management"
   }
 ];
 
@@ -38,7 +37,7 @@ export function Services() {
           <div className="w-24 h-1 bg-primary"></div>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {services.map((service, index) => (
             <div key={index} className="group p-8 border border-white/10 hover:border-primary/50 bg-white/5 hover:bg-white/[0.07] transition-all duration-300">
               <div className="mb-6 p-3 bg-white/5 w-fit rounded group-hover:bg-primary/20 group-hover:text-primary transition-colors">
@@ -48,11 +47,11 @@ export function Services() {
               <p className="text-muted-foreground text-sm leading-relaxed mb-6">
                 {service.description}
               </p>
-              <Link href="/contact">
+              <a href={service.href}>
                 <span className="inline-flex items-center text-xs font-bold uppercase tracking-widest text-primary hover:text-white transition-colors cursor-pointer">
                   Learn More <ChevronRight size={14} className="ml-1" />
                 </span>
-              </Link>
+              </a>
             </div>
           ))}
         </div>
