@@ -49,11 +49,11 @@ export default function Home() {
             <div className="max-w-2xl">
               <h2 className="text-3xl md:text-5xl font-bold mb-6 font-display">Elite Publisher <span className="text-gradient-primary">Network</span>.</h2>
               <p className="text-muted-foreground leading-relaxed">
-                We manage PR through our exclusive network of financial websites and trusted publishers. High-traffic, industry-specific placements that drive authoritative growth.
+                Our in-house SEO team builds and manages a portfolio of high-authority financial websites. Each site captures high-intent traffic from Organic Search and LLMs, delivering qualified audiences directly to our clients.
               </p>
             </div>
-            <div className="text-right hidden md:block">
-              <div className="text-4xl font-bold font-display text-primary">+12</div>
+            <div className="text-right">
+              <div className="text-4xl font-bold font-display text-primary">+7</div>
               <div className="text-xs uppercase tracking-widest text-muted-foreground">Additional Premium Sites</div>
             </div>
           </div>
@@ -66,7 +66,7 @@ export default function Home() {
               { name: "bitcointechweekly.com", desc: "Weekly cryptocurrency news and market analysis." }
             ].map((site, i) => (
               <div key={i} className="glass-panel p-6 border-white/5 hover:border-primary/30 transition-all group">
-                <div className="text-xs font-bold text-primary uppercase tracking-widest mb-3 opacity-70 group-hover:opacity-100 transition-opacity">Trusted Publisher</div>
+                <div className="text-xs font-bold text-primary uppercase tracking-widest mb-3 opacity-70 group-hover:opacity-100 transition-opacity">In-House Property</div>
                 <h4 className="text-lg font-bold mb-3 font-display">{site.name}</h4>
                 <p className="text-xs text-muted-foreground leading-relaxed">{site.desc}</p>
               </div>
