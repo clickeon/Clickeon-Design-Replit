@@ -99,8 +99,8 @@ export default function Contact() {
                       <div>
                         <h4 className="font-bold mb-1 font-display uppercase tracking-wider text-xs">Office</h4>
                         <p className="text-muted-foreground text-sm leading-relaxed">
-                          395 Sheikh Zayed Road,<br />
-                          Business Bay, Dubai
+                          The One Tower - Sheikh Zayed Rd,<br />
+                          Al Thanyah First - Barsha Heights, Dubai
                         </p>
                       </div>
                     </div>

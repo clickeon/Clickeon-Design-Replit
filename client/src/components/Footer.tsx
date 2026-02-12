@@ -46,7 +46,7 @@ export function Footer() {
           <div>
             <h4 className="text-xs font-bold uppercase tracking-widest mb-4 text-primary">Contact</h4>
             <ul className="space-y-2 text-xs text-muted-foreground">
-              <li className="truncate">Dubai, UAE</li>
+              <li className="truncate">The One Tower - Sheikh Zayed Rd - Al Thanyah First - Barsha Heights - Dubai</li>
               <li>
                 <a href="mailto:sales@clickeon.com" className="hover:text-primary transition-colors">sales@clickeon.com</a>
               </li>
