@@ -58,10 +58,9 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {[
-              { name: "Broker-Inspect.com", desc: "Forex broker comparison and review platform attracting high-intent traders actively researching and evaluating brokers." },
-              { name: "Pippenguin.net", desc: "Broker reviews, trading education, and market insights — capturing high-intent traffic from traders seeking trusted recommendations." },
+              { name: "2x Forex Broker Review Sites", desc: "Over 300k monthly high-intent users actively researching and comparing Forex brokers — capturing traders ready to convert." },
               { name: "Tradelize.com", desc: "Crypto review and education platform reaching high-intent users researching exchanges, wallets, and digital asset strategies." },
               { name: "bitcointechweekly.com", desc: "Weekly cryptocurrency news and market analysis." }
             ].map((site, i) => (
