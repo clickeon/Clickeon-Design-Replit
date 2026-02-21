@@ -53,7 +53,7 @@ export default function Home() {
               </p>
             </div>
             <div className="text-right">
-              <div className="text-4xl font-bold font-display text-primary">+7</div>
+              <div className="text-4xl font-bold font-display text-primary">+15</div>
               <div className="text-xs uppercase tracking-widest text-muted-foreground">Additional Premium Sites</div>
             </div>
           </div>
