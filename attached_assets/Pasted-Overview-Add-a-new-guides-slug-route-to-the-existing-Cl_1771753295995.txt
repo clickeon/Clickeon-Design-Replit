@@ -1,0 +1,57 @@
+Overview
+Add a new /guides/:slug route to the existing Clickeon.com site that serves as a gated lead magnet landing page. Each guide gets its own unique URL. The page collects user info via a form, then delivers a PDF download.
+
+Design Requirements
+MUST match the existing site exactly:
+
+Dark theme background: #0f1923 or similar dark navy/charcoal used on the main site
+Accent color: cyan/teal #00d4ff (the existing Clickeon brand color)
+Same nav bar and footer as the rest of the site
+Same fonts, same spacing, same card styling
+Professional, clean, fintech-appropriate
+
+
+Page Structure: /guides/:slug
+Section 1: Hero / Teaser (above the fold)
+
+Small label/badge: "FREE GUIDE" in the cyan accent color
+Guide title (large, bold) — e.g., "The Fintech Performance Marketing Playbook"
+2-3 sentence description of what the guide covers and who it's for
+A preview image of the guide (PDF cover mockup or screenshot) on the right side
+Below the description: 3-4 bullet points of what they'll learn (with checkmark or cyan dot icons)
+
+Section 2: The Form (prominent, right side or centered)
+The form should feel clean and premium, not like a generic contact form.
+Form fields:
+
+Full Name (required, text input)
+Work Email (required, email input)
+Role / Job Title (required, text input)
+Company (required, text input)
+Industry (required, dropdown with these options):
+
+Forex / CFD
+Crypto / Digital Assets
+Payments / Payment Gateways
+Banking / Neobanking
+Lending / Credit
+Insurance / Insurtech
+Wealth Management
+Other Fintech
+Non-Fintech
+
+
+
+Submit button: "Download the Guide →" in the cyan accent color
+Section 3: After Form Submit (same page, swap content)
+
+Hide the form
+Show a success message: "Your guide is ready."
+Show a download button that triggers the PDF download
+Below: soft CTA — "Want to discuss how to implement this for your brand? [Get in Touch →]" linking to the /contact page
+Also: send the form data somewhere (see Backend section below)
+
+Section 4: Social Proof (optional, below form)
+
+A line like: "Trusted by 50+ fintech brands across 30 countries"
+Or reuse the stats from the homepage

@@ -1,0 +1,139 @@
+Overview
+Add a new /guides/:slug route to the existing Clickeon.com site that serves as a gated lead magnet landing page. Each guide gets its own unique URL. The page collects user info via a form, then delivers a PDF download.
+
+Design Requirements
+MUST match the existing site exactly:
+
+Dark theme background: #0f1923 or similar dark navy/charcoal used on the main site
+Accent color: cyan/teal #00d4ff (the existing Clickeon brand color)
+Same nav bar and footer as the rest of the site
+Same fonts, same spacing, same card styling
+Professional, clean, fintech-appropriate
+
+
+Page Structure: /guides/:slug
+Section 1: Hero / Teaser (above the fold)
+
+Small label/badge: "FREE GUIDE" in the cyan accent color
+Guide title (large, bold) — e.g., "The Fintech Performance Marketing Playbook"
+2-3 sentence description of what the guide covers and who it's for
+A preview image of the guide (PDF cover mockup or screenshot) on the right side
+Below the description: 3-4 bullet points of what they'll learn (with checkmark or cyan dot icons)
+
+Section 2: The Form (prominent, right side or centered)
+The form should feel clean and premium, not like a generic contact form.
+Form fields:
+
+Full Name (required, text input)
+Work Email (required, email input)
+Role / Job Title (required, text input)
+Company (required, text input)
+Industry (required, dropdown with these options):
+
+Forex / CFD
+Crypto / Digital Assets
+Payments / Payment Gateways
+Banking / Neobanking
+Lending / Credit
+Insurance / Insurtech
+Wealth Management
+Other Fintech
+Non-Fintech
+
+
+
+Submit button: "Download the Guide →" in the cyan accent color
+Section 3: After Form Submit (same page, swap content)
+
+Hide the form
+Show a success message: "Your guide is ready."
+Show a download button that triggers the PDF download
+Below: soft CTA — "Want to discuss how to implement this for your brand? [Get in Touch →]" linking to the /contact page
+Also: send the form data somewhere (see Backend section below)
+
+Section 4: Social Proof (optional, below form)
+
+reuse the stats from the homepage
+
+Backend Requirements
+Form Submission Handler
+On form submit:
+
+Validate all required fields
+Store the submission (options in priority order):
+
+Option A: Send to a Google Sheet via Google Sheets API or a webhook (e.g., Make.com, Zapier, or a simple Google Apps Script web app)
+Option B: Send an email notification to sales@clickeon.com with the form data
+Option C: Store in a simple JSON file or database on the Replit backend
+
+
+Return success → trigger the PDF download on the frontend
+
+PDF Delivery
+
+Each guide has a PDF file stored in the project (e.g., /public/guides/fintech-playbook.pdf)
+On successful form submit, trigger a browser download of that PDF
+The download should feel instant — no redirect to another page
+
+Guide Configuration
+Create a simple config file (JSON or JS object) where each guide is defined:
+json{
+  "fintech-playbook": {
+    "title": "The Fintech Performance Marketing Playbook",
+    "description": "A complete framework for scaling fintech brands through paid media, SEO, and marketing automation.",
+    "bullets": [
+      "How to structure campaigns for regulated financial products",
+      "The 3 channels that drive 80% of fintech growth",
+      "Real benchmarks from $20M+ in managed ad spend",
+      "AI-powered optimization strategies that reduce CAC by 30%+"
+    ],
+    "pdfFile": "/guides/fintech-playbook.pdf",
+    "previewImage": "/images/guide-fintech-playbook.png"
+  }
+}
+This way adding a new guide = adding an entry to the config + uploading a PDF. No code changes needed.
+
+URL Structure
+
+clickeon.com/guides/fintech-playbook → loads the guide page for that slug
+clickeon.com/guides/ai-marketing-checklist → loads a different guide
+If slug doesn't exist → redirect to homepage or show 404
+
+
+Important UX Details
+
+Mobile responsive — the form should stack cleanly on mobile. Many people will click from LinkedIn on their phones.
+No page reload on submit — handle form submission via JavaScript (fetch/AJAX), swap the form for the success state on the same page.
+Loading state — show a brief loading spinner or "Processing..." on the button while submitting.
+Form validation — validate email format, show inline error messages, don't let them submit empty fields.
+No Calendly or booking links anywhere on this page — the only CTA after download is "Get in Touch" which goes to the contact form.
+
+
+What NOT to Do
+
+Don't add this page to the main site navigation (it's accessed via direct links from LinkedIn)
+Don't use a popup/modal for the form — it should be embedded in the page
+Don't require account creation or login
+Don't add any chatbots or live chat widgets
+Don't use a third-party form service (Typeform, etc.) — build it native
+
+
+Files Needed
+
+A guide page template/route
+A config file for guide data
+A form submission API endpoint
+A /public/guides/ directory for PDF files
+A /public/images/ directory for guide preview images (I'll provide these later — use a placeholder for now)
+
+
+Example Flow
+
+User clicks link from LinkedIn DM: clickeon.com/guides/fintech-playbook
+Sees a professional landing page with guide preview, what they'll learn, and a form
+Fills in: Name, Email, Role, Company, Industry
+Clicks "Download the Guide →"
+Button shows loading briefly
+Form disappears, success message appears, PDF auto-downloads
+They see a soft "Get in Touch" CTA below
+Meanwhile, their info is logged/emailed to the Clickeon team
