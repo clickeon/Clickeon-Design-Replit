@@ -13,14 +13,14 @@ const CASE_STUDIES = [
     results: ["Digital Dept Profitability", "SEA Regional Dominance", "Holistic Marketing Engine"]
   },
   {
-    title: "Traze",
-    description: "Orchestrated a comprehensive market entry strategy for the UAE. Our team led the full brand elevation, high-conversion site redesign, and the implementation of advanced marketing automations, ensuring a seamless and rapid scale-up in a highly competitive financial hub.",
+    title: "Forex Broker 1 (NDA)",
+    description: "Orchestrated a comprehensive market entry strategy for the UAE. Our team led the full brand elevation, high-conversion site redesign, and the implementation of advanced marketing automations — ensuring this forex broker achieved a seamless and rapid scale-up in a highly competitive financial hub.",
     tags: ["Branding", "UI/UX", "Automations"],
     results: ["Successful UAE Entry", "Brand Authority", "Automated Scalability"]
   },
   {
-    title: "ZFX",
-    description: "Executed an aggressive GTM strategy focused on profitable scaling within Southeast Asia. By optimizing paid media allocation and refining audience targeting, we enabled ZFX to capture significant market share while maintaining institutional-grade ROI metrics.",
+    title: "Forex Broker 2 (NDA)",
+    description: "Executed an aggressive GTM strategy focused on profitable scaling within Southeast Asia. By optimizing paid media allocation and refining audience targeting, we enabled this forex broker to capture significant market share while maintaining institutional-grade ROI metrics.",
     tags: ["Paid Media", "GTM Strategy", "SEA Scaling"],
     results: ["Profitable Market Scaling", "Enhanced GTM Efficiency", "SEA Regional Growth"]
   },
