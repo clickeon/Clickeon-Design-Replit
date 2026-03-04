@@ -13,7 +13,6 @@ import TermsOfService from "@/pages/TermsOfService";
 import CaseStudies from "@/pages/CaseStudies";
 import ServicesPage from "@/pages/Services";
 import Guide from "@/pages/Guide";
-import ColorPreview from "@/pages/ColorPreview";
 import { useEffect } from "react";
 import { useLocation } from "wouter";
 
@@ -39,7 +38,6 @@ function Router() {
       <Route path="/services" component={ServicesPage} />
       <Route path="/case-studies" component={CaseStudies} />
       <Route path="/guides/:slug" component={Guide} />
-      <Route path="/color-preview" component={ColorPreview} />
       <Route component={NotFound} />
     </Switch>
   );
