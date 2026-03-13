@@ -50,6 +50,9 @@ export function Footer() {
               <li>
                 <a href="mailto:sales@clickeon.com" className="hover:text-primary transition-colors">sales@clickeon.com</a>
               </li>
+              <li>
+                <a href="https://www.linkedin.com/company/clickeon" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">LinkedIn</a>
+              </li>
             </ul>
           </div>
         </div>
