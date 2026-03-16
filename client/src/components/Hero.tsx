@@ -84,15 +84,15 @@ export function Hero() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4">
-            <Link href="/contact">
-              <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-none h-12 px-8 text-base">
-                Get Your Strategy
+            <Link href="/services#performance-engine">
+              <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-none h-12 px-8 text-base" data-testid="button-hero-engine">
+                Start Your Performance Engine
                 <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
             </Link>
-            <Link href="/case-studies">
-              <Button size="lg" variant="outline" className="border-white/20 hover:bg-white/5 rounded-none h-12 px-8 text-base">
-                View Case Studies
+            <Link href="/services#performance-engine">
+              <Button size="lg" variant="outline" className="border-white/20 hover:bg-white/5 rounded-none h-12 px-8 text-base" data-testid="button-hero-engine-outline">
+                Your Performance Engine
               </Button>
             </Link>
           </div>

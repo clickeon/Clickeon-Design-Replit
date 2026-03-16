@@ -149,6 +149,19 @@ const routeContent: Record<string, string> = {
   `,
   "/services": `
     <h1>Fintech Marketing Services</h1>
+    <h2>The Clickeon Growth Engine</h2>
+    <p>The more engines running, the faster every channel grows. Advisory services provide strategy and infrastructure — the thinking layer. Execution engines activate one, two, or all three — they compound.</p>
+    <h3>Advisory Services</h3>
+    <ul>
+      <li>GTM Strategy — Market entry sequencing, channel strategy, competitive positioning, go-to-market roadmap</li>
+      <li>Martech and Attribution — Custom technology stack architecture, CRM integration, tracking and attribution, automation</li>
+    </ul>
+    <h3>Execution Engines</h3>
+    <ul>
+      <li>Engine 01: Paid Media — Performance acquisition across Google, Meta and programmatic. Campaign management, audience targeting, creative assets, AI video, budget optimisation.</li>
+      <li>Engine 02: AI and SEO — Own the conversation in Google, ChatGPT, Perplexity. Technical SEO, AI/LLM citation visibility, content strategy, competitor benchmarking.</li>
+      <li>Engine 03: PR and Distribution — Our owned publisher network with 300K+ monthly high-intent readers. Branded placements, product reviews, SEO-optimised PR content, backlink infrastructure.</li>
+    </ul>
     <p>Specialized marketing solutions engineered for the financial technology sector. Each service is built on deep market knowledge, institutional-grade data, and a relentless focus on measurable ROI.</p>
     <h2>Fintech SEO — Dominate Search Results in Financial Markets</h2>
     <p>We build E-E-A-T compliant SEO strategies specifically for regulated financial brands. Our approach targets high-value keywords that drive qualified traffic — traders, investors, and decision-makers actively searching for financial products and services.</p>
