@@ -119,9 +119,9 @@ export function GrowthEngine() {
         </div>
         <div className="ge-engines-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "16px" }}>
           {[
-            { k: "e1", n: "01", t: "Paid Media", d: "Performance acquisition across Google, Meta & programmatic.", items: ["Campaign architecture & management", "Audience research & targeting", "Creative assets & landing pages", "AI Influencers & AI Video", "Budget pacing & optimisation"] },
-            { k: "e2", n: "02", t: "AI & SEO", d: "Own the conversation — in Google, in ChatGPT, in Perplexity.", items: ["Technical SEO audit & optimisation", "AI/LLM citation visibility", "Content strategy & structuring", "Competitor AI benchmarking", "Brand mention tracking across LLMs"] },
-            { k: "e3", n: "03", t: "PR & Distribution", d: "Our owned publisher network — distribution your competitors have to pay for.", items: ["300K+ monthly high-intent readers", "Branded article placements", "Product & platform reviews", "SEO-optimised PR content", "Backlink infrastructure for all engines"] },
+            { k: "e1", n: "01", t: "Paid Media", d: "Performance acquisition across Google, Meta & programmatic.", items: ["Campaign architecture & management", "Audience research & targeting", "Creative assets & landing pages", "AI Influencers & AI Video", "Budget pacing & optimisation"], link: "/services#media-buying" },
+            { k: "e2", n: "02", t: "AI & SEO", d: "Own the conversation — in Google, in ChatGPT, in Perplexity.", items: ["Technical SEO audit & optimisation", "AI/LLM citation visibility", "Content strategy & structuring", "Competitor AI benchmarking", "Brand mention tracking across LLMs"], link: "/services#fintech-seo" },
+            { k: "e3", n: "03", t: "PR & Distribution", d: "Our owned publisher network — distribution your competitors have to pay for.", items: ["300K+ monthly high-intent readers", "Branded article placements", "Product & platform reviews", "SEO-optimised PR content", "Backlink infrastructure for all engines"], link: "/services#pr-management" },
           ].map((e, i) => (
             <div key={i} onClick={() => setOpen(open === e.k ? null : e.k)} style={{ padding: "28px 22px", borderRadius: "14px", cursor: "pointer", background: open === e.k ? "rgba(59,130,246,0.04)" : "rgba(15,23,42,0.5)", border: open === e.k ? "1px solid rgba(59,130,246,0.4)" : "1px solid rgba(30,41,59,0.6)", borderTop: "4px solid #3b82f6", transition: "all 0.2s" }} data-testid={`card-engine-${e.k}`}>
               <div style={{ display: "flex", alignItems: "baseline", gap: "8px", marginBottom: "10px" }}>
@@ -131,7 +131,13 @@ export function GrowthEngine() {
               <div style={{ fontSize: "22px", fontWeight: 700, color: "#f1f5f9", marginBottom: "10px" }}>{e.t}</div>
               <p style={{ fontSize: "14px", fontWeight: 300, color: "#94a3b8", lineHeight: 1.55, marginBottom: "10px" }}>{e.d}</p>
               <Exp open={open === e.k} items={e.items} />
-              <div style={{ fontSize: "11px", color: "#475569", fontWeight: 500, marginTop: "8px" }}>{open === e.k ? "click to collapse" : "click for details →"}</div>
+              {open === e.k ? (
+                <a href={e.link} style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "12px", fontWeight: 600, color: "#3b82f6", marginTop: "12px", textDecoration: "none" }} onClick={(ev) => ev.stopPropagation()} data-testid={`link-engine-${e.k}`}>
+                  Learn more →
+                </a>
+              ) : (
+                <div style={{ fontSize: "11px", color: "#475569", fontWeight: 500, marginTop: "8px" }}>click for details →</div>
+              )}
             </div>
           ))}
         </div>
