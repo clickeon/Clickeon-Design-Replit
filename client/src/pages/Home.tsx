@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
+import { GrowthEngine } from "@/components/GrowthEngine";
 import { Services } from "@/components/Services";
 import { Footer } from "@/components/Footer";
 import { Link } from "wouter";
@@ -11,6 +12,7 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary/30">
       <Navbar />
       <Hero />
+      <GrowthEngine />
       
       {/* USPs Section */}
       <section className="py-20 border-y border-white/5 bg-white/[0.02]">

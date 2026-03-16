@@ -1,0 +1,152 @@
+  Hero → CTAs ("Your Performance Engine" / "Start Your Performance Engine")
+  ↓
+  Growth Engine (S5) — already given to Replit
+  ↓
+  Opportunity (S4) — "Your competitors buy traffic. We own the audience." + 4 stat boxes
+  ↓
+  Track Record (S2) — "12 Years of Fintech Growth" + 5 case studies
+
+  That's a killer homepage — value prop → proof of infrastructure → proof of results.
+
+  Here are the two components to paste into Replit after the Growth Engine:
+
+  // ═══ OPPORTUNITY SECTION — Place below GrowthEngine on homepage ═══
+
+  function Opportunity() {
+    const [vis, setVis] = useState(false);
+    useEffect(() => {
+      const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) setVis(true); }, { threshold: 0.2 });
+      const el = document.getElementById("opportunity");
+      if (el) observer.observe(el);
+      return () => observer.disconnect();
+    }, []);
+
+    const stats = [
+      { v: "32", l: "Pages on P1 Google" },
+      { v: "92", l: "Pages AI Cited" },
+      { v: "150K+", l: "Monthly Visitors" },
+      { v: "7", l: "Fintech Sites" },
+    ];
+
+    return (
+      <section id="opportunity" style={{ maxWidth: "1060px", width: "100%", margin: "0 auto", padding: "80px 48px" }}>
+        <div style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.2em", color: "#3b82f6", marginBottom: "16px", display: "flex",
+  alignItems: "center", gap: "12px", opacity: vis ? 1 : 0, transform: vis ? "translateY(0)" : "translateY(12px)", transition: "all 0.6s" }}>
+          <span style={{ width: "24px", height: "2px", background: "#3b82f6", display: "inline-block" }} />
+          THE DIFFERENCE
+        </div>
+        <h2 style={{ fontSize: "clamp(36px,5vw,52px)", fontWeight: 900, lineHeight: 1.05, letterSpacing: "-0.03em", color: "#f1f5f9",
+  marginBottom: "24px", opacity: vis ? 1 : 0, transform: vis ? "translateY(0)" : "translateY(12px)", transition: "all 0.6s 0.1s" }}>
+          Your competitors buy traffic.<br />We own the audience.
+        </h2>
+        <p style={{ fontSize: "18px", fontWeight: 300, color: "#94a3b8", lineHeight: 1.65, maxWidth: "740px", marginBottom: "48px", opacity:
+   vis ? 1 : 0, transform: vis ? "translateY(0)" : "translateY(12px)", transition: "all 0.6s 0.2s" }}>
+          Clickeon owns and operates a network of fintech publications. These sites power your SEO backlinks, AI citations, and editorial PR
+   — services most agencies outsource at additional cost.
+        </p>
+        <div style={{ display: "flex", gap: "16px", opacity: vis ? 1 : 0, transform: vis ? "translateY(0)" : "translateY(16px)", transition:
+   "all 0.6s 0.3s" }}>
+          {stats.map((s, i) => (
+            <div key={i} style={{ padding: "24px 32px", borderRadius: "14px", background: "rgba(15,23,42,0.5)", border: "1px solid 
+  rgba(30,41,59,0.6)", minWidth: "140px", flex: 1 }}>
+              <div style={{ fontSize: "clamp(32px,4vw,44px)", fontWeight: 900, color: "#3b82f6", lineHeight: 1, marginBottom: "6px"
+  }}>{s.v}</div>
+              <div style={{ fontSize: "13px", fontWeight: 500, color: "#64748b", letterSpacing: "0.04em" }}>{s.l.toUpperCase()}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+    );
+  }
+
+
+  // ═══ TRACK RECORD / IMPACT SECTION — Place below Opportunity on homepage ═══
+
+  function TrackRecord() {
+    const [hover, setHover] = useState(null);
+    const [vis, setVis] = useState(false);
+    useEffect(() => {
+      const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) setVis(true); }, { threshold: 0.2 });
+      const el = document.getElementById("track-record");
+      if (el) observer.observe(el);
+      return () => observer.disconnect();
+    }, []);
+
+    const clients = [
+      { name: "Exness", tags: ["Martech", "Paid Media"], summary: "We transformed their digital operations into a high-performance profit
+  center. By architecting a custom martech stack and deploying precision-targeted paid media, we successfully scaled their footprint across
+  the SEA region, delivering a holistic, automated marketing engine that continues to drive internal growth.", stats: [{ v: "2x", l: "ROAS
+  Improvement" }, { v: "5", l: "Markets Profitable" }, { v: "+40%", l: "Attribution Improvement" }] },
+      { name: "ZFX", tags: ["Paid Media", "SEO", "AI SEO", "Socials"], summary: "Executed an aggressive GTM strategy focused on profitable
+  scaling within Southeast Asia. By optimizing paid media allocation and refining audience targeting, we enabled ZFX to capture significant
+  market share while maintaining institutional-grade ROI metrics.", stats: [{ v: "+40%", l: "Organic Traffic" }, { v: "3x", l: "Markets
+  Profitable" }] },
+      { name: "VCG Markets", tags: ["Martech", "Paid Media", "GTM", "Creatives"], summary: "Developed and deployed a robust GTM framework
+  for the LATAM market. Beyond initial entry, we engineered a full-scale automated growth engine and performance funnel, turning the region
+  into a consistent revenue driver for the brand.", stats: [{ v: "1.67x", l: "Profit" }, { v: "11", l: "Markets" }] },
+      { name: "TRAZE", tags: ["SEO", "AI SEO", "PR"], summary: "Organic growth engine combining technical SEO, AI citation visibility, and
+  PR distribution strategy to establish TRAZE as a recognised name in fintech search.", stats: [{ v: "3", l: "Articles on P1 Google" }, { v:
+   "+125%", l: "Organic Traffic" }] },
+      { name: "IUX | XM | IG | Pepperstone", tags: ["PR", "Publisher Network"], summary: "Brand visibility through Clickeon's owned
+  publisher network — editorial placements, reviews, and backlink infrastructure across the fintech vertical.", stats: [{ v: "Av. 5", l: "P1
+   Google Rankings / Broker" }, { v: "Av. 7", l: "AI Citations / Broker" }] },
+    ];
+
+    const tagStyle = { fontSize: "11px", fontWeight: 600, letterSpacing: "0.04em", color: "#3b82f6", background: "rgba(59,130,246,0.1)",
+  border: "1px solid rgba(59,130,246,0.2)", padding: "4px 12px", borderRadius: "20px" };
+    const statBox = { padding: "10px 16px", borderRadius: 10, background: "rgba(16,185,129,0.06)", border: "1px solid rgba(16,185,129,0.2)",
+   textAlign: "center", minWidth: 80 };
+
+    return (
+      <section id="track-record" style={{ maxWidth: "1060px", width: "100%", margin: "0 auto", padding: "80px 48px" }}>
+        <h2 style={{ fontSize: "clamp(36px,5vw,52px)", fontWeight: 900, lineHeight: 1.05, letterSpacing: "-0.03em", color: "#f1f5f9",
+  marginBottom: "8px", opacity: vis ? 1 : 0, transform: vis ? "translateY(0)" : "translateY(12px)", transition: "all 0.6s" }}>12 Years of
+  Fintech Growth. 15+ Markets.</h2>
+        <p style={{ fontSize: "16px", fontWeight: 300, color: "#64748b", marginBottom: "28px", opacity: vis ? 1 : 0, transform: vis ?
+  "translateY(0)" : "translateY(12px)", transition: "all 0.6s 0.1s" }}>The experience behind the engine.</p>
+        <div style={{ display: "flex", flexDirection: "column", gap: "10px", opacity: vis ? 1 : 0, transform: vis ? "translateY(0)" : 
+  "translateY(16px)", transition: "all 0.6s 0.2s" }}>
+          {clients.map((x, i) => (
+            <div key={i} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} style={{ display: "grid", gridTemplateColumns:
+   "1fr auto", gap: "20px", alignItems: "center", padding: "22px 24px", borderRadius: "14px", background: hover === i ?
+  "rgba(59,130,246,0.04)" : "rgba(15,23,42,0.45)", border: hover === i ? "1px solid rgba(59,130,246,0.3)" : "1px solid rgba(30,41,59,0.5)",
+  transition: "all 0.2s", cursor: "default" }}>
+              <div>
+                <div style={{ fontSize: "26px", fontWeight: 900, color: "#f1f5f9", letterSpacing: "-0.02em", lineHeight: 1.15, marginBottom:
+   "8px" }}>{x.name}</div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "10px" }}>
+                  {x.tags.map((t, j) => <span key={j} style={tagStyle}>{t}</span>)}
+                </div>
+                <span style={{ fontSize: "11px", fontWeight: 500, color: "#475569", opacity: hover === i ? 0 : 0.7, transition: "opacity 
+  0.2s", letterSpacing: "0.02em" }}>see more...</span>
+                <div style={{ maxHeight: hover === i ? "120px" : "0", overflow: "hidden", transition: "max-height 0.4s 
+  cubic-bezier(0.16,1,0.3,1)" }}>
+                  <p style={{ fontSize: "13px", fontWeight: 300, color: "#94a3b8", lineHeight: 1.55, paddingTop: "4px" }}>{x.summary}</p>
+                </div>
+              </div>
+              <div style={{ display: "flex", gap: 8 }}>
+                {x.stats.map((s, k) => (
+                  <div key={k} style={statBox}>
+                    <div style={{ fontSize: "28px", fontWeight: 900, color: "#10b981", lineHeight: 1 }}>{s.v}</div>
+                    <div style={{ fontSize: "13px", fontWeight: 500, color: "#94a3b8", marginTop: 5 }}>{s.l}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    );
+  }
+
+  Tell Replit the homepage order is:
+
+  Hero (existing)
+    → "Your Performance Engine" CTA
+    → "Start Your Performance Engine" CTA
+  <GrowthEngine />    ← already added
+  <Opportunity />     ← new
+  <TrackRecord />     ← new
+
+  I added IntersectionObserver to both new components so they animate in when scrolled into view rather than all firing on page load. The
+  deck didn't need this (one slide at a time), but on a scrolling page it makes a big difference.

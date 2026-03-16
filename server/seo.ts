@@ -97,6 +97,19 @@ const routeContent: Record<string, string> = {
       <li>$20M+ Media Budget Managed</li>
       <li>15+ Years of Combined Experience</li>
     </ul>
+    <h2>The Clickeon Growth Engine</h2>
+    <p>The more engines running, the faster every channel grows. Advisory services provide strategy and infrastructure. Execution engines activate one, two, or all three — they compound.</p>
+    <h3>Advisory Services</h3>
+    <ul>
+      <li>GTM Strategy — Market entry sequencing, channel strategy, competitive positioning, go-to-market roadmap</li>
+      <li>Martech and Attribution — Custom technology stack architecture, CRM integration, tracking, automation</li>
+    </ul>
+    <h3>Execution Engines</h3>
+    <ul>
+      <li>Engine 01: Paid Media — Performance acquisition across Google, Meta and programmatic</li>
+      <li>Engine 02: AI and SEO — Own the conversation in Google, ChatGPT, Perplexity</li>
+      <li>Engine 03: PR and Distribution — Owned publisher network with 300K+ monthly high-intent readers</li>
+    </ul>
     <h2>Our Services</h2>
     <ul>
       <li><a href="/services#fintech-seo">Fintech SEO</a> — Dominate search rankings in competitive forex and crypto verticals</li>
