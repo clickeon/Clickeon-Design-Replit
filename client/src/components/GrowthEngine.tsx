@@ -58,9 +58,10 @@ export function GrowthEngine() {
             <p style={{ fontSize: "14px", fontWeight: 300, color: "#64748b", marginTop: "2px" }}>Strategy & infrastructure — the thinking layer</p>
           </div>
         </div>
-        <div className="ge-advisory-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+        <div className="ge-advisory-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "16px" }}>
           <AdvCard title="GTM Strategy" desc="Where every engagement starts. We assess your goals, markets, and competition — then build the roadmap." items={["Market entry sequencing & prioritisation", "Channel strategy & budget allocation", "Competitive positioning & gap analysis", "Go-to-market roadmap with timelines"]} id="gtm" open={open} setOpen={setOpen} />
           <AdvCard title="Martech & Attribution" desc="Custom stack architecture, CRM, tracking & automation. If your data isn't accurate, everything else is guesswork." items={["Custom technology stack architecture", "CRM integration & data flows", "Tracking & attribution setup", "Automation & reporting infrastructure"]} id="mt" open={open} setOpen={setOpen} />
+          <AdvCard title="AI Marketing Automation" desc="Automated workflows that scale your output without scaling your team. 15+ proven systems deployed across fintech." items={["Lead nurturing & drip campaigns", "Dynamic content personalisation", "Automated reporting & alerts", "AI-powered audience segmentation"]} id="ai" open={open} setOpen={setOpen} />
         </div>
       </div>
 
@@ -68,18 +69,19 @@ export function GrowthEngine() {
         <svg width="100%" height="140" viewBox="0 0 1060 140" preserveAspectRatio="xMidYMid meet" style={{ position: "absolute", top: 0, left: 0, overflow: "visible" }}>
           <defs>
             <filter id="gl"><feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
-            <path id="mergeL" d="M265,0 C265,35 530,30 530,55" />
-            <path id="mergeR" d="M795,0 C795,35 530,30 530,55" />
+            <path id="mergeL" d="M177,0 C177,35 530,30 530,55" />
+            <path id="mergeC" d="M530,0 L530,55" />
+            <path id="mergeR" d="M883,0 C883,35 530,30 530,55" />
             <path id="splitL" d="M530,55 C480,80 220,95 177,140" />
             <path id="splitC" d="M530,55 L530,140" />
             <path id="splitR" d="M530,55 C580,80 840,95 883,140" />
-            <path id="j1" d="M265,0 C265,35 530,30 530,55 C480,80 220,95 177,140" />
-            <path id="j2" d="M795,0 C795,35 530,30 530,55 L530,140" />
-            <path id="j3" d="M265,0 C265,35 530,30 530,55 C580,80 840,95 883,140" />
+            <path id="j1" d="M177,0 C177,35 530,30 530,55 C480,80 220,95 177,140" />
+            <path id="j2" d="M530,0 L530,55 L530,140" />
+            <path id="j3" d="M883,0 C883,35 530,30 530,55 C580,80 840,95 883,140" />
           </defs>
-          {["mergeL","mergeR","splitL","splitC","splitR"].map((id, i) => (
+          {["mergeL","mergeC","mergeR","splitL","splitC","splitR"].map((id, i) => (
             <use key={id} href={`#${id}`} stroke="rgba(59,130,246,0.3)" strokeWidth="1.5" fill="none">
-              <animate attributeName="stroke-dasharray" from="0,600" to="600,0" dur="1s" begin={`${i < 2 ? 0.7 : 1.4}s`} fill="freeze" />
+              <animate attributeName="stroke-dasharray" from="0,600" to="600,0" dur="1s" begin={`${i < 3 ? 0.7 : 1.4}s`} fill="freeze" />
             </use>
           ))}
           <circle cx="530" cy="55" r="5" fill="#3b82f6" opacity="0" filter="url(#gl)">

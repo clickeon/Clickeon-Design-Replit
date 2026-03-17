@@ -155,6 +155,7 @@ const routeContent: Record<string, string> = {
     <ul>
       <li>GTM Strategy — Market entry sequencing, channel strategy, competitive positioning, go-to-market roadmap</li>
       <li>Martech and Attribution — Custom technology stack architecture, CRM integration, tracking and attribution, automation</li>
+      <li>AI Marketing Automation — Automated workflows that scale your output without scaling your team. 15+ proven systems deployed across fintech</li>
     </ul>
     <h3>Execution Engines</h3>
     <ul>
