@@ -1,25 +1,39 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { GrowthEngine } from "@/components/GrowthEngine";
-import { motion } from "framer-motion";
-import { Search, DollarSign, LayoutGrid, Megaphone, ChevronRight, ArrowRight, Target, BarChart3, Zap, Users } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Search, DollarSign, LayoutGrid, Megaphone, ChevronRight, ArrowRight, Target, BarChart3, Zap, Users, Compass, Bot, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
-const services = [
+const allServices = [
+  {
+    id: "gtm-strategy",
+    icon: Compass,
+    title: "GTM Strategy",
+    tagline: "Go-to-Market Planning for Financial Brands",
+    description: "Where every engagement starts. We assess your goals, markets, and competition — then build the roadmap. Our GTM strategies are tailored for the unique regulatory and competitive landscape of Forex, Crypto, and Fintech.",
+    deliverables: [
+      "Market entry sequencing & prioritisation",
+      "Channel strategy & budget allocation",
+      "Competitive positioning & gap analysis",
+      "Go-to-market roadmap with timelines"
+    ]
+  },
   {
     id: "fintech-seo",
     icon: Search,
     title: "Fintech SEO",
     tagline: "Dominate Search Results in Financial Markets",
-    description: "We build E-E-A-T compliant SEO strategies specifically for regulated financial brands. Our approach targets high-value keywords that drive qualified traffic — traders, investors, and decision-makers actively searching for financial products and services.",
+    description: "We build E-E-A-T compliant SEO strategies specifically for regulated financial brands. Our approach targets high-value keywords that drive qualified traffic — traders, investors, and decision-makers actively searching for financial products and services. Own the conversation in Google, ChatGPT, and Perplexity.",
     deliverables: [
       "Technical SEO audits & architecture optimization",
       "High-intent keyword strategy for financial verticals",
       "E-E-A-T content creation & authority building",
       "Link acquisition from trusted financial publications",
       "LLM visibility & AI search optimization",
+      "AI/LLM citation visibility & competitor benchmarking",
       "Monthly performance reporting & strategy iteration"
     ]
   },
@@ -34,6 +48,7 @@ const services = [
       "Meta & social media paid advertising",
       "Programmatic & native ad placements",
       "Financial compliance ad copy & creative",
+      "AI Influencers & AI Video",
       "Multi-geo campaign targeting & localization",
       "Attribution modeling & budget optimization"
     ]
@@ -41,10 +56,11 @@ const services = [
   {
     id: "martech",
     icon: LayoutGrid,
-    title: "Martech",
+    title: "Martech & Attribution",
     tagline: "Streamline Your Funnel with Smart Technology",
-    description: "We implement, integrate, and optimize the marketing technology stack that powers your growth. From CRM setup to attribution tracking and marketing automation, we ensure your tools work together to convert leads into depositing clients at scale.",
+    description: "We implement, integrate, and optimize the marketing technology stack that powers your growth. From CRM setup to attribution tracking and marketing automation, we ensure your tools work together to convert leads into depositing clients at scale. If your data isn't accurate, everything else is guesswork.",
     deliverables: [
+      "Custom technology stack architecture",
       "CRM implementation & optimization",
       "Marketing automation workflows",
       "Attribution tracking & analytics setup",
@@ -56,16 +72,31 @@ const services = [
   {
     id: "pr-management",
     icon: Megaphone,
-    title: "PR Management",
+    title: "PR & Distribution",
     tagline: "Authority Building Through Strategic Placements",
-    description: "Leverage our exclusive publisher network and direct relationships with financial media outlets to secure high-impact placements. We manage your brand's presence across dozens of trusted financial news sites, driving authority, trust signals, and qualified referral traffic.",
+    description: "Leverage our exclusive publisher network and direct relationships with financial media outlets to secure high-impact placements. We manage your brand's presence across dozens of trusted financial news sites, driving authority, trust signals, and qualified referral traffic. Our owned publisher network provides distribution your competitors have to pay for.",
     deliverables: [
       "Sponsored content on financial news sites",
       "Press release distribution to financial media",
-      "Exclusive publisher network access",
+      "Exclusive publisher network access (300K+ monthly readers)",
       "Brand mention monitoring & management",
       "Thought leadership placement strategy",
+      "SEO-optimised PR content",
       "Backlink acquisition from high-DA financial sites"
+    ]
+  },
+  {
+    id: "ai-automation",
+    icon: Bot,
+    title: "AI Marketing Automation",
+    tagline: "Scale Output Without Scaling Your Team",
+    description: "Automated workflows that scale your output without scaling your team. 15+ proven systems deployed across fintech. We leverage AI to supercharge every channel — from content creation to audience segmentation and reporting.",
+    deliverables: [
+      "Lead nurturing & drip campaigns",
+      "Dynamic content personalisation",
+      "Automated reporting & alerts",
+      "AI-powered audience segmentation",
+      "Workflow automation across channels"
     ]
   }
 ];
@@ -94,26 +125,53 @@ const process = [
 ];
 
 export default function Services() {
-  useEffect(() => {
-    if (window.location.hash) {
-      const id = window.location.hash.slice(1);
+  const [expandedCard, setExpandedCard] = useState<string | null>(null);
+  const [showGrowthEngine, setShowGrowthEngine] = useState(false);
+  const cardRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const growthEngineRef = useRef<HTMLDivElement | null>(null);
+
+  const handleHash = (hash: string) => {
+    if (!hash) return;
+    const id = hash.replace("#", "");
+
+    if (id === "performance-engine") {
+      setShowGrowthEngine(true);
       setTimeout(() => {
-        const el = document.getElementById(id);
+        growthEngineRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 400);
+      return;
+    }
+
+    const matchingService = allServices.find(s => s.id === id);
+    if (matchingService) {
+      setExpandedCard(id);
+      setTimeout(() => {
+        const el = cardRefs.current[id];
         if (el) {
           el.scrollIntoView({ behavior: "smooth", block: "start" });
         }
-      }, 300);
+      }, 400);
     }
+  };
+
+  useEffect(() => {
+    handleHash(window.location.hash);
+
+    const onHashChange = () => handleHash(window.location.hash);
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
+
+  const handleCardClick = (id: string) => {
+    setExpandedCard(prev => prev === id ? null : id);
+  };
 
   return (
     <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary/30">
       <Navbar />
 
       <main className="pt-32 pb-24">
-        <GrowthEngine />
-
-        <section className="container mx-auto px-6 mb-24 mt-12">
+        <section className="container mx-auto px-6 mb-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -132,53 +190,148 @@ export default function Services() {
           </motion.div>
         </section>
 
-        {services.map((service, index) => (
-          <section
-            key={service.id}
-            id={service.id}
-            className={`py-20 ${index % 2 === 0 ? "bg-white/[0.02]" : "bg-background"} border-t border-white/5 scroll-mt-24`}
-            data-testid={`section-service-${service.id}`}
+        <section ref={growthEngineRef} className="container mx-auto px-6 mb-16 scroll-mt-28">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
           >
-            <div className="container mx-auto px-6">
+            <button
+              onClick={() => setShowGrowthEngine(!showGrowthEngine)}
+              className="group flex items-center gap-3 px-6 py-4 border border-white/10 bg-white/[0.03] hover:border-primary/40 hover:bg-primary/5 transition-all duration-300 w-full md:w-auto cursor-pointer"
+              data-testid="button-toggle-growth-engine"
+            >
+              <Zap className="w-5 h-5 text-primary" />
+              <span className="text-sm font-bold uppercase tracking-widest text-foreground group-hover:text-primary transition-colors">
+                {showGrowthEngine ? "Hide Growth Engine" : "See How It All Connects"}
+              </span>
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.1 }}
+                animate={{ rotate: showGrowthEngine ? 180 : 0 }}
+                transition={{ duration: 0.3 }}
               >
-                <div className="grid lg:grid-cols-2 gap-12 items-start">
-                  <div>
-                    <div className="mb-6 p-4 bg-primary/10 w-fit text-primary">
-                      <service.icon size={32} />
-                    </div>
-                    <h2 className="text-3xl md:text-4xl font-bold mb-3 font-display">{service.title}</h2>
-                    <p className="text-primary text-sm font-bold uppercase tracking-widest mb-6">{service.tagline}</p>
-                    <p className="text-muted-foreground leading-relaxed text-lg mb-8">
-                      {service.description}
-                    </p>
-                    <Link href="/contact">
-                      <span className="inline-flex items-center text-xs font-bold uppercase tracking-widest text-primary hover:text-white transition-colors cursor-pointer">
-                        Discuss This Service <ChevronRight size={14} className="ml-1" />
-                      </span>
-                    </Link>
-                  </div>
+                <ChevronDown className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+              </motion.div>
+            </button>
+          </motion.div>
 
-                  <div className="border border-white/10 bg-white/[0.03] p-8">
-                    <h3 className="text-xs font-bold uppercase tracking-widest text-primary mb-6">Key Deliverables</h3>
-                    <ul className="space-y-4">
-                      {service.deliverables.map((item, i) => (
-                        <li key={i} className="flex items-start gap-3">
-                          <div className="w-1.5 h-1.5 bg-primary mt-2 shrink-0"></div>
-                          <span className="text-muted-foreground text-sm leading-relaxed">{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+          <AnimatePresence>
+            {showGrowthEngine && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                className="overflow-hidden"
+              >
+                <div className="pt-4">
+                  <GrowthEngine />
                 </div>
               </motion.div>
-            </div>
-          </section>
-        ))}
+            )}
+          </AnimatePresence>
+        </section>
+
+        <section className="container mx-auto px-6 mb-24">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="mb-12"
+          >
+            <h2 className="text-3xl md:text-5xl font-bold mb-4 font-display" data-testid="text-services-grid-title">Our <span className="text-gradient-primary">Services</span></h2>
+            <p className="text-muted-foreground max-w-2xl leading-relaxed">
+              Full-spectrum marketing capabilities built for the unique demands of financial markets. Click any service to explore details and deliverables.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {allServices.map((service, index) => {
+              const isExpanded = expandedCard === service.id;
+              const Icon = service.icon;
+
+              return (
+                <motion.div
+                  key={service.id}
+                  ref={(el) => { cardRefs.current[service.id] = el; }}
+                  id={service.id}
+                  layout
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: index * 0.08 }}
+                  className={`scroll-mt-28 border bg-white/[0.03] cursor-pointer transition-colors duration-300 ${
+                    isExpanded
+                      ? "border-primary/50 bg-primary/[0.04] col-span-1 md:col-span-2 lg:col-span-2"
+                      : "border-white/10 hover:border-primary/30"
+                  }`}
+                  onClick={() => handleCardClick(service.id)}
+                  data-testid={`card-service-${service.id}`}
+                >
+                  <div className="p-6 md:p-8">
+                    <div className="flex items-start justify-between mb-4">
+                      <div className={`p-3 transition-colors duration-300 ${
+                        isExpanded ? "bg-primary/20 text-primary" : "bg-white/5 text-muted-foreground"
+                      }`}>
+                        <Icon size={24} />
+                      </div>
+                      <motion.div
+                        animate={{ rotate: isExpanded ? 180 : 0 }}
+                        transition={{ duration: 0.3 }}
+                        className="text-muted-foreground"
+                      >
+                        <ChevronDown size={18} />
+                      </motion.div>
+                    </div>
+
+                    <h3 className="text-xl font-bold mb-2 font-display" data-testid={`text-service-title-${service.id}`}>{service.title}</h3>
+                    <p className="text-primary text-xs font-bold uppercase tracking-widest mb-3">{service.tagline}</p>
+
+                    <AnimatePresence>
+                      {isExpanded && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <div className="pt-4 border-t border-white/10">
+                            <p className="text-muted-foreground leading-relaxed mb-6">
+                              {service.description}
+                            </p>
+
+                            <div className="mb-6">
+                              <h4 className="text-xs font-bold uppercase tracking-widest text-primary mb-4">Key Deliverables</h4>
+                              <ul className="space-y-3">
+                                {service.deliverables.map((item, i) => (
+                                  <li key={i} className="flex items-start gap-3">
+                                    <div className="w-1.5 h-1.5 bg-primary mt-2 shrink-0"></div>
+                                    <span className="text-muted-foreground text-sm leading-relaxed">{item}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            <Link href="/contact">
+                              <span
+                                className="inline-flex items-center text-xs font-bold uppercase tracking-widest text-primary hover:text-white transition-colors cursor-pointer"
+                                onClick={(e) => e.stopPropagation()}
+                                data-testid={`link-discuss-${service.id}`}
+                              >
+                                Discuss This Service <ChevronRight size={14} className="ml-1" />
+                              </span>
+                            </Link>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </section>
 
         <section className="py-24 bg-secondary/10 border-t border-white/5">
           <div className="container mx-auto px-6">
