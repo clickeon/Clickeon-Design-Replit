@@ -6,6 +6,7 @@ import { Search, DollarSign, LayoutGrid, Megaphone, ChevronRight, ArrowRight, Ta
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { useEffect, useState, useRef } from "react";
+import { CheckCircle2 } from "lucide-react"; // keep for deliverables list
 
 const allServices = [
   {
@@ -125,9 +126,7 @@ const process = [
 ];
 
 export default function Services() {
-  const [expandedCard, setExpandedCard] = useState<string | null>(null);
   const [showGrowthEngine, setShowGrowthEngine] = useState(false);
-  const cardRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const growthEngineRef = useRef<HTMLDivElement | null>(null);
 
   const handleHash = (hash: string) => {
@@ -142,15 +141,11 @@ export default function Services() {
       return;
     }
 
-    const matchingService = allServices.find(s => s.id === id);
-    if (matchingService) {
-      setExpandedCard(id);
+    const el = document.getElementById(id);
+    if (el) {
       setTimeout(() => {
-        const el = cardRefs.current[id];
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      }, 400);
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 300);
     }
   };
 
@@ -161,10 +156,6 @@ export default function Services() {
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
-
-  const handleCardClick = (id: string) => {
-    setExpandedCard(prev => prev === id ? null : id);
-  };
 
   return (
     <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary/30">
@@ -237,95 +228,63 @@ export default function Services() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="mb-12"
+            className="max-w-3xl mb-16"
           >
             <h2 className="text-3xl md:text-5xl font-bold mb-4 font-display" data-testid="text-services-grid-title">Our <span className="text-gradient-primary">Services</span></h2>
             <p className="text-muted-foreground max-w-2xl leading-relaxed">
-              Full-spectrum marketing capabilities built for the unique demands of financial markets. Click any service to explore details and deliverables.
+              Full-spectrum marketing capabilities built for the unique demands of financial markets.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid gap-12">
             {allServices.map((service, index) => {
-              const isExpanded = expandedCard === service.id;
               const Icon = service.icon;
-
               return (
                 <motion.div
                   key={service.id}
-                  ref={(el) => { cardRefs.current[service.id] = el; }}
                   id={service.id}
-                  layout
                   initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.08 }}
-                  className={`scroll-mt-28 border bg-white/[0.03] cursor-pointer transition-colors duration-300 ${
-                    isExpanded
-                      ? "border-primary/50 bg-primary/[0.04] col-span-1 md:col-span-2 lg:col-span-2"
-                      : "border-white/10 hover:border-primary/30"
-                  }`}
-                  onClick={() => handleCardClick(service.id)}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.08, duration: 0.4 }}
+                  className="glass-panel p-8 md:p-12 border-white/5 hover:border-primary/20 transition-all group scroll-mt-28"
                   data-testid={`card-service-${service.id}`}
                 >
-                  <div className="p-6 md:p-8">
-                    <div className="flex items-start justify-between mb-4">
-                      <div className={`p-3 transition-colors duration-300 ${
-                        isExpanded ? "bg-primary/20 text-primary" : "bg-white/5 text-muted-foreground"
-                      }`}>
-                        <Icon size={24} />
+                  <div className="grid lg:grid-cols-2 gap-12 items-start">
+                    <div>
+                      <div className="flex flex-wrap gap-2 mb-6">
+                        <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-1 bg-primary/10 text-primary border border-primary/20">
+                          {service.tagline}
+                        </span>
                       </div>
-                      <motion.div
-                        animate={{ rotate: isExpanded ? 180 : 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="text-muted-foreground"
-                      >
-                        <ChevronDown size={18} />
-                      </motion.div>
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="p-2 bg-primary/10 text-primary">
+                          <Icon size={20} />
+                        </div>
+                        <h3 className="text-2xl md:text-3xl font-bold font-display group-hover:text-primary transition-colors" data-testid={`text-service-title-${service.id}`}>
+                          {service.title}
+                        </h3>
+                      </div>
+                      <p className="text-lg text-muted-foreground leading-relaxed mb-8">
+                        {service.description}
+                      </p>
+                      <Link href="/contact">
+                        <Button className="rounded-none h-12 px-8 uppercase tracking-widest text-xs font-bold group-hover:bg-primary group-hover:text-primary-foreground" data-testid={`link-discuss-${service.id}`}>
+                          Discuss This Service
+                          <ArrowRight className="ml-2 w-4 h-4" />
+                        </Button>
+                      </Link>
                     </div>
-
-                    <h3 className="text-xl font-bold mb-2 font-display" data-testid={`text-service-title-${service.id}`}>{service.title}</h3>
-                    <p className="text-primary text-xs font-bold uppercase tracking-widest mb-3">{service.tagline}</p>
-
-                    <AnimatePresence>
-                      {isExpanded && (
-                        <motion.div
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: "auto" }}
-                          exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                          className="overflow-hidden"
-                        >
-                          <div className="pt-4 border-t border-white/10">
-                            <p className="text-muted-foreground leading-relaxed mb-6">
-                              {service.description}
-                            </p>
-
-                            <div className="mb-6">
-                              <h4 className="text-xs font-bold uppercase tracking-widest text-primary mb-4">Key Deliverables</h4>
-                              <ul className="space-y-3">
-                                {service.deliverables.map((item, i) => (
-                                  <li key={i} className="flex items-start gap-3">
-                                    <div className="w-1.5 h-1.5 bg-primary mt-2 shrink-0"></div>
-                                    <span className="text-muted-foreground text-sm leading-relaxed">{item}</span>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-
-                            <Link href="/contact">
-                              <span
-                                className="inline-flex items-center text-xs font-bold uppercase tracking-widest text-primary hover:text-white transition-colors cursor-pointer"
-                                onClick={(e) => e.stopPropagation()}
-                                data-testid={`link-discuss-${service.id}`}
-                              >
-                                Discuss This Service <ChevronRight size={14} className="ml-1" />
-                              </span>
-                            </Link>
+                    <div className="bg-secondary/20 p-8 border border-white/5">
+                      <h4 className="text-sm font-bold uppercase tracking-widest mb-6 text-primary">Key Deliverables</h4>
+                      <div className="space-y-4">
+                        {service.deliverables.map((item, k) => (
+                          <div key={k} className="flex items-start gap-3">
+                            <CheckCircle2 size={16} className="text-primary shrink-0 mt-0.5" />
+                            <span className="text-sm font-medium text-muted-foreground leading-relaxed">{item}</span>
                           </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 </motion.div>
               );
