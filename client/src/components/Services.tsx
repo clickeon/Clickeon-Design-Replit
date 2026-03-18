@@ -1,5 +1,6 @@
-import { LayoutGrid, DollarSign, Search, Megaphone, ChevronRight } from "lucide-react";
+import { LayoutGrid, DollarSign, Search, Megaphone, ChevronRight, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
 
 const services = [
   {
@@ -54,6 +55,15 @@ export function Services() {
               </a>
             </div>
           ))}
+        </div>
+
+        <div className="mt-12 flex justify-center">
+          <Link href="/services">
+            <Button variant="outline" className="border-primary/20 hover:border-primary/50 text-primary rounded-none h-12 px-8 uppercase tracking-widest text-xs font-bold" data-testid="button-see-services">
+              See Our Services
+              <ArrowRight className="ml-2 w-4 h-4" />
+            </Button>
+          </Link>
         </div>
       </div>
     </section>
