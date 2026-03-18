@@ -128,7 +128,7 @@ export default function ColorPreview() {
             <h3 className="text-2xl md:text-3xl font-bold mb-10 font-display">Stats Row — Multi-Color</h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
-                { value: "$20M+", label: "Managed Ad Spend", color: CYAN, icon: BarChart3 },
+                { value: "$2M+", label: "Managed Ad Spend", color: CYAN, icon: BarChart3 },
                 { value: "50+", label: "Clients Scaled", color: BLUE, icon: TrendingUp },
                 { value: "+340%", label: "Avg. ROI Increase", color: GREEN, icon: Zap },
                 { value: "30+", label: "Countries Reached", color: AMBER, icon: Shield },

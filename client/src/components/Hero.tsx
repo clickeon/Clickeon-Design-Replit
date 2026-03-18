@@ -103,7 +103,7 @@ export function Hero() {
               <p className="text-xs text-muted-foreground uppercase tracking-widest mt-1">Years Exp</p>
             </div>
             <div>
-              <h3 className="text-3xl font-bold font-display">$20M+</h3>
+              <h3 className="text-3xl font-bold font-display">$2M+</h3>
               <p className="text-xs text-muted-foreground uppercase tracking-widest mt-1">Ad Spend Managed</p>
             </div>
             <div>

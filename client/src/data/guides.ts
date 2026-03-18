@@ -13,7 +13,7 @@ export const guides: Record<string, GuideConfig> = {
     bullets: [
       "How to structure campaigns for regulated financial products",
       "The 3 channels that drive 80% of fintech growth",
-      "Real benchmarks from $20M+ in managed ad spend",
+      "Real benchmarks from $2M+ in managed ad spend",
       "AI-powered optimization strategies that reduce CAC by 30%+"
     ],
     pdfFile: "/guides/fintech-playbook.pdf",

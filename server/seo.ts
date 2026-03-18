@@ -94,7 +94,7 @@ const routeContent: Record<string, string> = {
       <li>50+ Forex and Crypto Clients</li>
       <li>30+ Countries Served Globally</li>
       <li>10+ AI Tools Deployed</li>
-      <li>$20M+ Media Budget Managed</li>
+      <li>$2M+ Media Budget Managed</li>
       <li>15+ Years of Combined Experience</li>
     </ul>
     <h2>Our Services</h2>

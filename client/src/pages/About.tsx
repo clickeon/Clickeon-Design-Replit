@@ -11,7 +11,7 @@ export default function About() {
     { date: "2022 Apr", title: "Strategic Expansion", description: "Expanded our reach to support global Forex brokers with compliant marketing." },
     { date: "2023 Dec", title: "Tech Integration", description: "Launched our first suite of custom AI tools for fintech data analysis." },
     { date: "2024 Feb", title: "Global Recognition", description: "Recognized as a leading specialized agency for the Crypto sector." },
-    { date: "2025 May", title: "Advanced Scaling", description: "Reached a milestone of $20M+ in managed ad spend for our partners." }
+    { date: "2025 May", title: "Advanced Scaling", description: "Reached a milestone of $2M+ in managed ad spend for our partners." }
   ];
 
   const values = [
