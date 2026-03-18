@@ -26,7 +26,7 @@ const STATS = [
   { label: "100+", value: "Analyzed", sub: "Trading Sites" },
   { label: "50+", value: "Clients", sub: "Forex & Crypto" },
   { label: "30+", value: "Countries", sub: "Served Global" },
-  { label: "$2M", value: "Budget", sub: "Media Managed" },
+  { label: "$5M", value: "Budget", sub: "Media Managed" },
 ];
 
 export default function Guide() {

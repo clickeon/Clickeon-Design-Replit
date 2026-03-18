@@ -22,7 +22,7 @@ export default function Home() {
               { label: "50+", value: "Clients", sub: "Forex & Crypto" },
               { label: "30+", value: "Countries", sub: "Served Global" },
               { label: "10+", value: "AI Tools", sub: "Deployed" },
-              { label: "$2M", value: "Budget", sub: "Media Managed" },
+              { label: "$5M", value: "Budget", sub: "Media Managed" },
             ].map((usp, i) => (
               <div key={i} className="text-center group">
                 <div className="text-primary font-display text-2xl md:text-3xl font-bold mb-1 group-hover:scale-110 transition-transform duration-300">
