@@ -169,15 +169,9 @@ export default function Services() {
             className="max-w-3xl"
           >
             <h1 className="text-4xl md:text-6xl font-bold mb-6 font-display" data-testid="text-services-title">Scale Faster in <span className="text-gradient-primary">Financial Markets</span></h1>
-            <p className="text-xl text-muted-foreground leading-relaxed mb-8">
+            <p className="text-xl text-muted-foreground leading-relaxed">
               Specialized marketing services built exclusively for Forex, Crypto, and Fintech brands. We combine deep industry expertise with aggressive growth tactics to deliver measurable results.
             </p>
-            <Link href="/contact">
-              <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-none h-12 px-8 text-base" data-testid="button-services-cta">
-                Get Your Strategy
-                <ArrowRight className="ml-2 w-4 h-4" />
-              </Button>
-            </Link>
           </motion.div>
         </section>
 

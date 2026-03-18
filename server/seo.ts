@@ -119,7 +119,7 @@ const routeContent: Record<string, string> = {
     <nav>
       <a href="/services">View Services</a>
       <a href="/case-studies">View Case Studies</a>
-      <a href="/contact">Get Your Strategy</a>
+      <a href="/contact">Book Free Consultation</a>
       <a href="/about">About Clickeon</a>
     </nav>
   `,
