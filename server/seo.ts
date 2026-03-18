@@ -106,8 +106,8 @@ const routeContent: Record<string, string> = {
     </ul>
     <h2>Exclusive Publisher Network</h2>
     <p>Our in-house SEO team builds and manages a portfolio of high-authority financial websites. Each site captures high-intent traffic from Organic Search and LLMs, delivering qualified audiences directly to our clients. +15 additional premium sites in our network.</p>
-    <h2>Velocity Meets Strategy</h2>
-    <p>In the financial sector, marketing is about speed and precision. We help you scale fast and capture market share while others are still planning. Our data-centric approach ensures every campaign is tracked, optimized, and pushed to the limit, delivering measurable ROI and explosive growth.</p>
+    <h2>Who We Work With</h2>
+    <p>We partner with Forex brokers, Crypto exchanges, payment gateways, wealth tech platforms, and neobanks across 30+ countries. Our data-centric approach ensures every campaign is tracked, optimized, and pushed to the limit, delivering measurable ROI and explosive growth.</p>
     <h3>Our Expertise</h3>
     <ul>
       <li>Forex Brokers</li>
@@ -132,7 +132,7 @@ const routeContent: Record<string, string> = {
       <li>2022 Apr — Strategic Expansion: Expanded our reach to support global Forex brokers with compliant marketing.</li>
       <li>2023 Dec — Tech Integration: Launched our first suite of custom AI tools for fintech data analysis.</li>
       <li>2024 Feb — Global Recognition: Recognized as a leading specialized agency for the Crypto sector.</li>
-      <li>2025 May — Advanced Scaling: Reached a milestone of $20M+ in managed ad spend for our partners.</li>
+      <li>2025 May — Advanced Scaling: Reached a milestone of $5M+ in managed ad spend for our partners.</li>
     </ul>
     <h2>Our Values</h2>
     <h3>ROI-Focused</h3>
