@@ -92,11 +92,12 @@ const allServices = [
     title: "AI Marketing Automation",
     tagline: "Scale Output Without Scaling Your Team",
     description: "Automated workflows that scale your output without scaling your team. 15+ proven systems deployed across fintech. We leverage AI to supercharge every channel — from content creation to audience segmentation and reporting.",
-    deliverables: [
-      "Automated Media Buying Management — replaces 1x Media Buyer & 1x Analyst",
-      "Automated Compliant Content & Ad-Copy — replaces 1x Compliance & 1x Editor",
-      "Analytics & Funnel Drop-off Insights — replaces 1x Data Analyst & 1x Product Analyst",
-      "Ad-Copy & Creative Insights — replaces 1x Editor, 1x Media Buyer & 0.5 Media Buyer"
+    deliverables: [],
+    automations: [
+      { name: "Automated Media Buying Management", coverage: "1x Media Buyer & 1x Analyst" },
+      { name: "Automated Compliant Content & Ad-Copy", coverage: "1x Compliance Officer & 1x Editor" },
+      { name: "Analytics & Funnel Drop-off Insights", coverage: "1x Data Analyst & 1x Product Analyst" },
+      { name: "Ad-Copy & Creative Insights", coverage: "1x Editor, 1x Media Buyer & 0.5 Media Buyer" },
     ]
   }
 ];
@@ -268,15 +269,32 @@ export default function Services() {
                       </Link>
                     </div>
                     <div className="bg-secondary/20 p-8 border border-white/5">
-                      <h4 className="text-sm font-bold uppercase tracking-widest mb-6 text-primary">Key Deliverables</h4>
-                      <div className="space-y-4">
-                        {service.deliverables.map((item, k) => (
-                          <div key={k} className="flex items-start gap-3">
-                            <CheckCircle2 size={16} className="text-primary shrink-0 mt-0.5" />
-                            <span className="text-sm font-medium text-muted-foreground leading-relaxed">{item}</span>
+                      {"automations" in service && service.automations ? (
+                        <>
+                          <h4 className="text-sm font-bold uppercase tracking-widest mb-6 text-primary">AI Automations</h4>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            {service.automations.map((item, k) => (
+                              <div key={k} className="border-l-2 border-primary/60 pl-4 py-2 bg-primary/[0.04] pr-3">
+                                <p className="text-xs font-bold uppercase tracking-wider text-foreground leading-snug mb-2">{item.name}</p>
+                                <p className="text-[10px] font-bold uppercase tracking-widest text-primary/70 mb-0.5">Team Coverage</p>
+                                <p className="text-xs text-muted-foreground leading-relaxed">{item.coverage}</p>
+                              </div>
+                            ))}
                           </div>
-                        ))}
-                      </div>
+                        </>
+                      ) : (
+                        <>
+                          <h4 className="text-sm font-bold uppercase tracking-widest mb-6 text-primary">Key Deliverables</h4>
+                          <div className="space-y-4">
+                            {service.deliverables.map((item, k) => (
+                              <div key={k} className="flex items-start gap-3">
+                                <CheckCircle2 size={16} className="text-primary shrink-0 mt-0.5" />
+                                <span className="text-sm font-medium text-muted-foreground leading-relaxed">{item}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </>
+                      )}
                     </div>
                   </div>
                 </motion.div>
