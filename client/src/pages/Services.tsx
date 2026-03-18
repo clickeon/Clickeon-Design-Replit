@@ -93,11 +93,10 @@ const allServices = [
     tagline: "Scale Output Without Scaling Your Team",
     description: "Automated workflows that scale your output without scaling your team. 15+ proven systems deployed across fintech. We leverage AI to supercharge every channel — from content creation to audience segmentation and reporting.",
     deliverables: [
-      "Lead nurturing & drip campaigns",
-      "Dynamic content personalisation",
-      "Automated reporting & alerts",
-      "AI-powered audience segmentation",
-      "Workflow automation across channels"
+      "Automated Media Buying Management — replaces 1x Media Buyer & 1x Analyst",
+      "Automated Compliant Content & Ad-Copy — replaces 1x Compliance & 1x Editor",
+      "Analytics & Funnel Drop-off Insights — replaces 1x Data Analyst & 1x Product Analyst",
+      "Ad-Copy & Creative Insights — replaces 1x Editor, 1x Media Buyer & 0.5 Media Buyer"
     ]
   }
 ];
