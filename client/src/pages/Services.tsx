@@ -6,6 +6,7 @@ import { Search, DollarSign, LayoutGrid, Megaphone, ChevronRight, ArrowRight, Ta
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { useEffect, useState, useRef } from "react";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { CheckCircle2 } from "lucide-react"; // keep for deliverables list
 
 const allServices = [
@@ -126,6 +127,7 @@ const process = [
 ];
 
 export default function Services() {
+  useDocumentTitle("Fintech Marketing Services | SEO, Media Buying, Martech & PR — Clickeon");
   const [showGrowthEngine, setShowGrowthEngine] = useState(false);
   const growthEngineRef = useRef<HTMLDivElement | null>(null);
 

@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 
 const CASE_STUDIES = [
   {
@@ -39,6 +40,7 @@ const CASE_STUDIES = [
 ];
 
 export default function CaseStudies() {
+  useDocumentTitle("Case Studies | Proven Fintech Marketing Results — Clickeon");
   return (
     <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary/30">
       <Navbar />

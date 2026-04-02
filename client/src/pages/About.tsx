@@ -4,8 +4,10 @@ import { motion } from "framer-motion";
 import { Target, BarChart3, ShieldCheck } from "lucide-react";
 import teamHappy from "@/assets/images/team-happy.jpg";
 import officeHappy from "@/assets/images/office-happy.jpg";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 
 export default function About() {
+  useDocumentTitle("About Clickeon | Fintech Marketing Experts Since 2022");
   const timeline = [
     { date: "2022 Jan", title: "Company Launch", description: "Founded and kicked off Clickeon's mission to drive ROI for trading platforms." },
     { date: "2022 Apr", title: "Strategic Expansion", description: "Expanded our reach to support global Forex brokers with compliant marketing." },

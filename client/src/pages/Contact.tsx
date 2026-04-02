@@ -9,8 +9,10 @@ import { Mail, Phone, MapPin, MessageSquare, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 
 export default function Contact() {
+  useDocumentTitle("Contact Clickeon | Book a Fintech Marketing Strategy Call");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
